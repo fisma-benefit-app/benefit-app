@@ -410,6 +410,13 @@ paths:
                 type: object
         "500":
           description: Failed to encode the token
+        "503":
+          description: "Login is temporarily unavailable, e.g. because of a database\
+            \ error"
+          content:
+            application/json:
+              schema:
+                type: object
       security:
       - basicAuth: []
       - bearerAuth: []

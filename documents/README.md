@@ -10,10 +10,10 @@ For service links, log commands, and cache shortcuts, use the [project README](.
 | --- | --- | --- |
 | Restore an unavailable or failing service | [Incident response](guides/incident_response.md) | Environment identification, health/log checks, targeted recovery, and verification. |
 | Perform a calculation or produce a report | [Using Benefit](guides/using_benefit.md) | [Calculation reference](references/centralized_calculations.md) for the implementation overview; worked FiSMA examples are a planned expansion of that reference. |
-| Set up a development environment | [Development guide](guides/development.md) | [Architecture](references/architecture.md), then [Contributing](guides/contributing.md). |
+| Set up a development environment | [Development guide](guides/local_development.md) | [Architecture](references/architecture.md), then [Contributing](guides/contributing.md). |
 | Change an existing feature | [Architecture](references/architecture.md#find-the-code-for-a-change) | The relevant subsystem reference below. |
 | Build an integration or debug an HTTP request | [API reference](references/api.md) | [OpenAPI contract](references/api-docs.yaml) and [authentication internals](guides/authentication.md). |
-| Deploy or take over the service | [Deployment and operations](guides/deployment_guide.md) | [Database](guides/database.md), platform guidance, and [release versioning](guides/versioning.md). |
+| Deploy or take over the service | [Deployment and operations](guides/hosted_deployment.md) | [Database](guides/database.md), platform guidance, and [release versioning](guides/versioning.md). |
 | Review a dependency alert | [Trivy guide](guides/trivy.md) | Existing GitHub alerts/issues and [security assessment guidance](guides/security_audit.md). |
 | Work with a coding agent | [AGENTS.md](../AGENTS.md) | The same human documentation; [CLAUDE.md](../CLAUDE.md) redirects to the shared instructions. |
 
@@ -34,7 +34,7 @@ The API owns the client-visible contract. Authentication explains its internal s
 ## Operate and maintain
 
 - [Incident response](guides/incident_response.md): start here during an outage; health, logs, caches, recovery, and verification.
-- [Deployment guide](guides/deployment_guide.md): Scalingo and GitHub Pages deployment procedures.
+- [Deployment guide](guides/hosted_deployment.md): Scalingo and GitHub Pages deployment procedures.
 - [Scalingo maintenance](guides/scalingo_maintenance.md): deploying, environment variables, logs, backups, migrations and access. The original setup walkthrough is [archived](archive/scalingo_deployment_2026-11-30.md).
 - [Database guide](guides/database.md): migration and initialization boundaries.
 - [Versioning](guides/versioning.md): release branches, tags, and release notes.

@@ -1,4 +1,4 @@
-> **Historical document — archived 2026-11-27.** This procedure is no longer maintained; use the [current deployment guide](../guides/deployment_guide.md) for active environments.
+> **Historical document — archived 2026-11-27.** This procedure is no longer maintained; use the [current deployment guide](../guides/hosted_deployment.md) for active environments.
 
 # UpCloud Deployment Guide
 

@@ -1,4 +1,4 @@
-> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../guides/development.md#reset-this-local-project). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
+> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../guides/local_development.md#reset-this-local-project). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
 
 # How to Reset Installation
 

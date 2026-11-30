@@ -1,6 +1,6 @@
 # Contribute to Benefit
 
-Use this guide to turn a scoped change into a reviewable pull request. Start with [Development](development.md) to run the app, and [Architecture](../references/architecture.md) to find the code. Coding agents also follow [AGENTS.md](../../AGENTS.md).
+Use this guide to turn a scoped change into a reviewable pull request. Start with [Development](local_development.md) to run the app, and [Architecture](../references/architecture.md) to find the code. Coding agents also follow [AGENTS.md](../../AGENTS.md).
 
 ## Start with one problem
 
@@ -49,7 +49,7 @@ The tracked [CI workflow](../../.github/workflows/run-checks-on-pr.yml) defines 
 | Both | Both sets. |
 | Documentation only | Review rendered output, links, commands, and the affected source contract. Exercise examples where behavior or command accuracy is in question. |
 
-See [Development](development.md#run-checks) for commands and prerequisites. Run the complete relevant set before opening the PR; CI may run checks beyond the locally affected area. Report checks that could not run and why. A passing automated suite does not replace checking the changed user workflow.
+See [Development](local_development.md#run-checks) for commands and prerequisites. Run the complete relevant set before opening the PR; CI may run checks beyond the locally affected area. Report checks that could not run and why. A passing automated suite does not replace checking the changed user workflow.
 
 Enable `.githooks` as described in Development. The commit hook formats staged frontend/backend files and stages the results, so inspect the resulting diff.
 

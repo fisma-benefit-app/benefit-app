@@ -44,7 +44,7 @@ Run Docker commands from the repository root. Hosted log commands require the re
 | Check hosted health, status, and recent changes | [Environment checks](documents/guides/incident_response.md#identify-and-check-the-environment) |
 | Find build, test, or deployment logs | [GitHub Actions](https://github.com/fisma-benefit-app/benefit-app/actions) |
 | Refresh frontend caches | See [Caches](#caches) below |
-| Deploy or check what is running | [Deployment and operations](documents/guides/deployment_guide.md) |
+| Deploy or check what is running | [Deployment and operations](documents/guides/hosted_deployment.md) |
 | Investigate a database problem | [Database guide](documents/guides/database.md); take a backup before changing a hosted database |
 | Report a bug or find known work | [GitHub issues](https://github.com/fisma-benefit-app/benefit-app/issues) |
 
@@ -59,7 +59,7 @@ docker compose restart frontend
 
 For a frontend running outside Docker, stop its dev server and run `npm run dev -- --force` from `frontend/`.
 
-For local build or cache problems, see the [development guide](documents/guides/development.md). For hosted build failures, see the [Scalingo deployment cache](documents/guides/incident_response.md#scalingo-deployment-cache).
+For local build or cache problems, see the [development guide](documents/guides/local_development.md). For hosted build failures, see the [Scalingo deployment cache](documents/guides/incident_response.md#scalingo-deployment-cache).
 
 ## Find what you need
 
@@ -67,12 +67,12 @@ For local build or cache problems, see the [development guide](documents/guides/
 | --- | --- |
 | Understand what FiSMA 1.1 measures and what to count | [FiSMA 1.1 Method Overview](documents/guides/using_benefit.md#fisma-11-method-overview) |
 | Perform an analysis, manage versions, or export a report | [Using Benefit](documents/guides/using_benefit.md) |
-| Run the app locally and make a first change | [Development guide](documents/guides/development.md) |
+| Run the app locally and make a first change | [Development guide](documents/guides/local_development.md) |
 | Understand the architecture and find the relevant code | [Architecture](documents/references/architecture.md) |
 | Submit a fix or improvement | [Contributing](documents/guides/contributing.md) |
 | Make API requests or debug an integration | [API reference](documents/references/api.md) |
 | Understand or verify the calculation rules | [Calculation reference](documents/references/centralized_calculations.md) |
-| Deploy, maintain, or take over the service | [Deployment and operations](documents/guides/deployment_guide.md) |
+| Deploy, maintain, or take over the service | [Deployment and operations](documents/guides/hosted_deployment.md) |
 
 The [documentation index](documents/README.md) links to the detailed guides, technical references, and historical archive.
 
@@ -106,7 +106,7 @@ Stop the stack with:
 docker compose down
 ```
 
-For development without Docker, environment settings, checks, and troubleshooting, see the [development guide](documents/guides/development.md).
+For development without Docker, environment settings, checks, and troubleshooting, see the [development guide](documents/guides/local_development.md).
 
 ## Understand the codebase
 

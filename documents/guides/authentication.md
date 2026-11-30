@@ -123,6 +123,9 @@ Failure responses:
 | Unknown or soft-deleted username (`UsernameNotFoundException`) | `401 {"error":"Unauthorized"}`                                            |
 | Wrong password (`BadCredentialsException`)                     | `401 {"error":"Unauthorized"}`                                            |
 | 5th wrong password for a username, or any attempt while locked | `429 {"error":"Too many failed login attempts. Please try again later."}` |
+| Error while loading the user, e.g. a database error (`InternalAuthenticationServiceException`) | `503 {"error":"Login is temporarily unavailable. Please try again later."}`, logged at `ERROR` |
+
+A `503` doesn't count as a failed attempt, so it never leads to a lockout.
 
 The lockout lasts until 60 seconds have passed since the last failed attempt (`LoginAttemptThrottleService`: `MAX_ATTEMPTS = 5`, `WINDOW_SECONDS = 60`). The counters are kept per username, in memory.
 

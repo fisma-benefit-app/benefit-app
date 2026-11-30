@@ -124,7 +124,7 @@ Useful commands inside: `\d` lists tables, `\d app_users` shows one table's colu
 
 ### Database migrations
 
-Migrations are **manual**. Nothing runs them on deploy. They live in [backend/src/main/resources/migrations/](../../backend/src/main/resources/migrations/), named by date. When a PR adds one, it must be run on the Scalingo database too, or the new backend may fail. For example, missing role migrations made every login fail with `401 UNAUTHORIZED`.
+Migrations are **manual**. Nothing runs them on deploy. They live in [backend/src/main/resources/migrations/](../../backend/src/main/resources/migrations/), named by date. When a PR adds one, it must be run on the Scalingo database too, or the new backend may fail. For example, a missing migration makes every login fail with `503` and "Login is temporarily unavailable", and the backend logs the database error at `ERROR`.
 
 1. Take a backup (see [Backups](#backups)).
 2. Read the migration file, so you know what it changes.
@@ -194,13 +194,14 @@ scalingo --app benefit-testing --region osc-fr1 collaborators-add <email>
 scalingo --app benefit-testing --region osc-fr1 collaborators-remove <email>
 ```
 
-When someone leaves the team, remove them here and have them revoke their API tokens. When the team changes, also update the testing GitHub organization, as described in the [deployment guide](./deployment_guide.md#testing-github-pages-site).
+When someone leaves the team, remove them here and have them revoke their API tokens. When the team changes, also update the testing GitHub organization, as described in the [deployment guide](./hosted_deployment.md#testing-github-pages-site).
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Login fails with `401 UNAUTHORIZED` | A migration hasn't been run, or `JWT_PRIVATE_KEY` is wrong | Check the logs. Run the missing migrations. Check the key |
+| Login says *Login is temporarily unavailable* (`503`) | A migration hasn't been run, or the database is unreachable | Check the logs for the `ERROR` entry. Run the missing migrations |
+| Login fails with `401 UNAUTHORIZED` for a known-good account | Wrong credentials, or the account was deleted | Check the username and password. Check the user exists in `app_users` |
 | Frontend says *Cannot reach server* | The backend is down, or CORS blocks the frontend | Check the health URL and `ps`. Check that `CORS_ALLOWED_ORIGINS` is the frontend URL.
 | Testing is behind `main` | The deployment failed or is still running | Check the Deploy Scalingo testing workflow and compare `deployments` with `main` |
 | `restart` prints nothing | Normal; it's waiting on the platform | Check `ps` or the dashboard |
@@ -219,6 +220,6 @@ Before a sprint review, or about once every month:
 ## See also
 
 - [Archived Scalingo setup guide](../archive/scalingo_deployment_2026-11-30.md): how the environment was first set up
-- [Deployment guide](./deployment_guide.md#scalingo-testing-environment): how the Scalingo frontend is built and published
+- [Deployment guide](./hosted_deployment.md#scalingo-testing-environment): how the Scalingo frontend is built and published
 - [Database guide](./database.md): profiles, seeding and migrations
 - [Scalingo documentation](https://doc.scalingo.com)

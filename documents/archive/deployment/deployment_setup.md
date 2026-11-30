@@ -2,7 +2,7 @@
 
 This document explains how the backend and frontend deployments are configured. It covers Heroku setup for the backend and GitHub Pages setup for the frontend, as well as decisions such as the private credentials repository and enforcing Java 21.
 
-For a step-by-step guide on how to deploy backend and frontend, see the [Deployment Guide](../guides/deployment_guide.md).
+For a step-by-step guide on how to deploy backend and frontend, see the [Deployment Guide](../guides/hosted_deployment.md).
 
 ## Backend: Heroku Deployment
 
