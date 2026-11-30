@@ -131,7 +131,7 @@ Add these environment variables if they don't exist (using real values, do not c
 | `PROJECT_DIR` | `backend` |
 | `API_DEBUG` | `always` (WARNING: only use this envar if the deployment is for testing) |
 | `API_DEBUG_LEVEL` | `debug` (WARNING: only use this envar if the deployment is for testing) |
-| `CORS_ALLOWED_ORIGINS` | `https://fisma-benefit-app-testing.github.io` for the testing environment (its frontend is on the [testing GitHub Pages site](./deployment_guide.md#testing-github-pages-site)). Comma-separated `scheme://host[:port]`, no path |
+| `CORS_ALLOWED_ORIGINS` | `https://fisma-benefit-app-testing.github.io` for the testing environment (its frontend is on the [testing GitHub Pages site](../guides/deployment_guide.md#testing-github-pages-site)). Comma-separated `scheme://host[:port]`, no path |
 
 
 **Dashboard:**
@@ -218,7 +218,7 @@ The build log appears under the app's **Deploy** tab.
 
 Check the [testing health endpoint](https://benefit-testing.osc-fr1.scalingo.io/actuator/health) or the [production health endpoint](https://benefit.osc-fr1.scalingo.io/actuator/health).
 
-You should see `{"status":"UP"}`. Then open the frontend (for the testing environment: https://fisma-benefit-app-testing.github.io/scalingo/, see [the deployment guide](./deployment_guide.md#scalingo-testing-environment) for how it is built and deployed), log in with the user from step 6b, create a project, reload, and check it's still there.
+You should see `{"status":"UP"}`. Then open the frontend (for the testing environment: https://fisma-benefit-app-testing.github.io/scalingo/, see [the deployment guide](../guides/deployment_guide.md#scalingo-testing-environment) for how it is built and deployed), log in with the user from step 6b, create a project, reload, and check it's still there.
 
 ## Security clean-up
 
@@ -230,7 +230,7 @@ Do this whenever a secret has been pasted somewhere it shouldn't be, and once af
 
 ## 9. Enable the testing deployment workflow
 
-Follow the [testing deployment setup](./deployment_guide.md#scalingo-testing-environment) for the GitHub Actions secrets and CORS settings. Scalingo auto-deploys `benefit-testing` from `main`. The workflow publishes the [testing frontend](https://fisma-benefit-app-testing.github.io/scalingo/) and supports running Playwright after deployment.
+Follow the [testing deployment setup](../guides/deployment_guide.md#scalingo-testing-environment) for the GitHub Actions secrets and CORS settings. Scalingo auto-deploys `benefit-testing` from `main`. The workflow publishes the [testing frontend](https://fisma-benefit-app-testing.github.io/scalingo/) and supports running Playwright after deployment.
 
 ## What went wrong on the way
 
@@ -246,6 +246,6 @@ Each entry says how to recognise the problem.
 
 ## See also
 
-- [Deployment guide](./deployment_guide.md#scalingo-testing-environment): how the testing backend, frontend, and Playwright checks run in GitHub Actions
-- [Database guide](./database.md): profiles, seeding and manual migrations
+- [Deployment guide](../guides/deployment_guide.md#scalingo-testing-environment): how the testing backend, frontend, and Playwright checks run in GitHub Actions
+- [Database guide](../guides/database.md): profiles, seeding and manual migrations
 - [Scalingo documentation](https://doc.scalingo.com)

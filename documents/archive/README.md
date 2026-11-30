@@ -2,6 +2,10 @@
 
 These documents preserve earlier project decisions, sprint records, and procedures. Start with the [current documentation index](../README.md) for onboarding or operations.
 
+## Archived on 2026-11-30
+
+- [Scalingo setup](scalingo_deployment_2026-11-30.md): how the Scalingo backend and database were first set up, with the problems hit along the way. Its environment variables, connection details and CLI login are now in [Scalingo maintenance](../guides/scalingo_maintenance.md).
+
 ## Archived on 2026-11-27
 
 The self-hosted and Heroku deployment procedures are historical. Use the [deployment guide](../guides/deployment_guide.md) for current environments.

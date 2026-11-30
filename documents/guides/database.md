@@ -99,7 +99,7 @@ For a private Scalingo PostgreSQL add-on, open an [encrypted tunnel](https://doc
 scalingo --app benefit-testing --region osc-fr1 db-tunnel SCALINGO_POSTGRESQL_URL
 ```
 
-Keep the tunnel open. In a second terminal, use the local port shown by the tunnel and the [database name and username](scalingo_deployment.md#4-find-the-database-connection-details) from the same app.
+Keep the tunnel open. In a second terminal, use the local port shown by the tunnel and the [database name and username](scalingo_maintenance.md#connection-details) from the same app.
 
 ```sh
 psql -h 127.0.0.1 -p <local-port> -U <username> <database>
