@@ -1,4 +1,4 @@
-> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../guides/incident_response.md). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
+> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../../guides/incident_response.md). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
 
 # Logging Guide
 
@@ -13,7 +13,7 @@ This logging guide describes how logs are used within the Benefit app both in lo
 
 ## Prerequisites
 
-If you wish to view logs in production, you'll need to have Heroku CLI installed. Refer to [the guide](./heroku_cli_setup_2026-11-19.md) on this if needed.
+If you wish to view logs in production, you'll need to have Heroku CLI installed. Refer to [the guide](../deployment/heroku_cli_setup.md) on this if needed.
 
 ## Backend (Spring Boot, Java)
 

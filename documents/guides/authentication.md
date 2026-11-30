@@ -5,7 +5,7 @@ This guide explains how Benefit logs users in and keeps them logged in. It follo
 - **Database → API → browser:** a username and password row in `app_users` becomes a signed JWT.
 - **Browser → API → database:** each later request carries that JWT, and the backend uses it to find the user's data again.
 
-The [November 2026 audit](../archive/security_audit_2026-11-05.md) identified a
+The [November 2026 audit](../archive/reports/security_audit_2026-11-05.md) identified a
 Bearer-scheme casing bypass ([#985](https://github.com/fisma-benefit-app/benefit-app/issues/985)),
 now covered by shared token resolution and regression tests.
 Password changes invalidate every session, including the current one, through

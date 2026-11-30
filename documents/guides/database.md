@@ -34,7 +34,7 @@ psql -h localhost -p 5433 -U <username> <database>
 
 Production and testing use separate Scalingo PostgreSQL databases. The shared backend configuration sets SQL initialization to `never`. Use manual migrations for hosted databases.
 
-Database migrations are manual. See [migrations](../../backend/src/main/resources/migrations/).
+Database migrations are manual. See [migrations](../../backend/src/main/resources/migrations).
 
 ### Project family IDs
 

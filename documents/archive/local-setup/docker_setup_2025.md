@@ -11,7 +11,7 @@ The essential docker files in the Benefit-app are following:
   It contains credentials and configurations for booting up
   PostgreSQL image in the Benefit-app.
 
-![image](img/images_for_manuals/compose_yaml.png)
+![image](../img/guides/compose_yaml.png)
 
 Image: The compose.yaml -file.
 
@@ -23,12 +23,12 @@ in PostgreSQL, give by Fisma ry.
 - **Dockerfile** in backend directory of benefit-app (i.e. './backend/').
   This is for building a jar of Java with Gradle -code to the backend's build library (i.e. './backend/build/libs/').
 
-![image](img/images_for_manuals/dockerfile.png)
+![image](../img/guides/dockerfile.png)
 
 - **application.yaml** in resource directory of backend's main directory.
   (i.e './backend/src/main/resources/').
 
-![image](img/images_for_manuals/application_yaml.png)
+![image](../img/guides/application_yaml.png)
 
 This is very _important_ yaml file, since this has to be re-configured
 depending if you are using backend in _local environment_ or trying to
@@ -90,7 +90,7 @@ installed via command
 docker --version
 ```
 
-![image](img/images_for_manuals/docker_desktop.png)
+![image](../img/guides/docker_desktop.png)
 Image: A screenshot of Docker desktop with the benefit-app dockerized.
 
 ## 3. Activating PostgreSQL via Docker compose.
@@ -112,7 +112,7 @@ the CLI and reopen it again.
 Alternatively, you can shut down docker via
 keybindings CTRL+C and run docker compose again.
 
-![image](img/images_for_manuals/docker_compose_up_output.png)
+![image](../img/guides/docker_compose_up_output.png)
 Image: An example of successful output from docker compose up.
 
 ## 4. Database query management via Docker exec.
@@ -141,7 +141,7 @@ docker ps
 As example in our workstation, our container is named
 benefit-app-postgres-1 , like in the image below:
 
-![image](img/images_for_manuals/docker_ps.png)
+![image](../img/guides/docker_ps.png)
 Image: Result from command 'docker ps'.
 
 Hence our command will be

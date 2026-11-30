@@ -80,7 +80,7 @@ Move to the benefit-app's directory.
 cd Drive:/path/to/benefit-app
 ```
 
-![image](img/images_for_manuals/benefit_app_directory.png)
+![image](../img/guides/benefit_app_directory.png)
 
 Image: The root directory of Benefit app.
 
@@ -132,7 +132,7 @@ via command
 java --version
 ```
 
-![image](img/images_for_manuals/java_version_command.png)
+![image](../img/guides/java_version_command.png)
 Image: Result from command 'java --version'.
 
 Additionally, make sure that you have also
@@ -147,7 +147,7 @@ $javaPath = Split-Path -Path (Split-Path -Path (Get-Command java).Source -Parent
 setx /m JAVA_HOME $javaPath
 ```
 
-![image](img/images_for_manuals/java_home_configuration.png)
+![image](../img/guides/java_home_configuration.png)
 Image: Configuring JAVA_HOME environment in Powershell.
 
 The first command's '(Get-Command java).Source' will give full path for java.exe.

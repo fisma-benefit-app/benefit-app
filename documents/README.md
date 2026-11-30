@@ -35,7 +35,7 @@ The API owns the client-visible contract. Authentication explains its internal s
 
 - [Incident response](guides/incident_response.md): start here during an outage; health, logs, caches, recovery, and verification.
 - [Deployment guide](guides/hosted_deployment.md): Scalingo and GitHub Pages deployment procedures.
-- [Scalingo maintenance](guides/scalingo_maintenance.md): deploying, environment variables, logs, backups, migrations and access. The original setup walkthrough is [archived](archive/scalingo_deployment_2026-11-30.md).
+- [Scalingo maintenance](guides/scalingo_maintenance.md): deploying, environment variables, logs, backups, migrations and access. The original setup walkthrough is [archived](archive/deployment/scalingo_setup.md).
 - [Database guide](guides/database.md): migration and initialization boundaries.
 - [Versioning](guides/versioning.md): release branches, tags, and release notes.
 - [API documentation maintenance](guides/generate_api_docs.md): maintain the reference and export OpenAPI.

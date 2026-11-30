@@ -31,7 +31,7 @@ Please read more from
 
 ### 2. Select Database -> New Connetion from JDBC URL:
 
-![New connection from JDBC URL](img/images_for_manuals/database_manual_new_connection_from_JDBC_URL.png)
+![New connection from JDBC URL](../img/guides/database_manual_new_connection_from_JDBC_URL.png)
 
 ### 3. Enter your database url:
 
@@ -41,25 +41,25 @@ It should be in the following format:
 
 Into the opening window and click proceed:
 
-![Enter URL.](img/images_for_manuals/database_manual_enter_url.png)
+![Enter URL.](../img/guides/database_manual_enter_url.png)
 
 ### 4. Enter username and password in the opening window:
 
-![Enter username and password](img/images_for_manuals/database_manual_enter_username_and_password.png)
+![Enter username and password](../img/guides/database_manual_enter_username_and_password.png)
 
 ### 5. The database connection opens in the window on the left:
 
-![Database connection.](img/images_for_manuals/database_manual_database_connection.png)
+![Database connection.](../img/guides/database_manual_database_connection.png)
 
 ### 6. The tables can be opened and will be displayed in the central window:
 
 Data contained in the table is shown in the data-tab:
 
-![Database tables.](img/images_for_manuals/database_manual_tables.png)
+![Database tables.](../img/guides/database_manual_tables.png)
 
 ### 7: Right-clicking the rows opens a menu where data can be deleted, edited. etc.:
 
-![Menu for deleting data.](img/images_for_manuals/database_manual_menu_for_delete_data.png)
+![Menu for deleting data.](../img/guides/database_manual_menu_for_delete_data.png)
 
 ## 3) How to access database with SQL Shell
 

@@ -1,4 +1,4 @@
-> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../guides/contributing.md). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
+> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../../guides/contributing.md). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
 
 # Branching strategy guide
 
@@ -12,7 +12,7 @@ Here, the branching strategy has been visualized as an image.
 
 <details>
 <summary><b>Click here to view the branching strategy as an image</b></summary>
-<img src="../img/images_for_guides/branching_strategy.png" width="1071" height="366"/>
+<img src="../img/guides/branching_strategy.png" width="1071" height="366"/>
 </details>
 
 ## Implementing the strategy
@@ -52,7 +52,7 @@ The strategy is implemented as outlined below:
 
 A few notes regarding the strategy:
 
-1. The separate testing environment can be used to test features in an environment separate from production. See the [deployment guide](../guides/hosted_deployment.md) on how to deploy to the testing and production environments.
+1. The separate testing environment can be used to test features in an environment separate from production. See the [deployment guide](../../guides/hosted_deployment.md) on how to deploy to the testing and production environments.
 
 2. Since the `main` branch is continuously updated with changes made by developers and merged via pull requests, it’s important to regularly pull the latest version of `main` branch into the local environment before creating a new development branch.
 

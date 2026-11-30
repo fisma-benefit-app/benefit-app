@@ -26,7 +26,7 @@ Below list consists feedbacks and bugs, that were brought up during seminars.
 
 - Save button vanishes when scrolling.
 
-![Save_button_vanished_Fisma_ry](./img/images_testing_reports/Save_button_vanished_Fisma_ry.gif)
+![Save_button_vanished_Fisma_ry](../img/testing_reports/Save_button_vanished_Fisma_ry.gif)
 
 - When having a lot of different kinds of functional components, the save buttons gets behind or mixed
   with summary box.
@@ -34,8 +34,8 @@ Below list consists feedbacks and bugs, that were brought up during seminars.
 What tested: Created many new functional components. Added all info and number to each different components. Then scrolled to last component.
 What problem: The save buttons are mixing with summary box. Happens at mininimum seven different kind of components.
 
-![Save_button_and_summary_mixed_up_Fisma_ry](./img/images_testing_reports/Save_button_and_summary_mixed_up_Fisma_ry.gif)
+![Save_button_and_summary_mixed_up_Fisma_ry](../img/testing_reports/Save_button_and_summary_mixed_up_Fisma_ry.gif)
 
 - Comment disappears everytime when functional type is changed.
 
-![Comment_vanishes.gif](img/images_testing_reports/Comment_vanishes.gif)
+![Comment_vanishes.gif](../img/testing_reports/Comment_vanishes.gif)

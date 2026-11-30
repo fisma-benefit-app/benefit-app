@@ -112,9 +112,9 @@ For development without Docker, environment settings, checks, and troubleshootin
 
 | Directory | Responsibility |
 | --- | --- |
-| [`frontend/`](frontend/) | React, TypeScript, and Vite. User interface, application state, point calculations, and report generation. |
-| [`backend/`](backend/) | Spring Boot and Java. REST API, authentication, permissions, project versioning, and persistence in PostgreSQL. |
-| [`documents/`](documents/) | User and developer guides, technical references, and historical records. |
+| [`frontend/`](frontend) | React, TypeScript, and Vite. User interface, application state, point calculations, and report generation. |
+| [`backend/`](backend) | Spring Boot and Java. REST API, authentication, permissions, project versioning, and persistence in PostgreSQL. |
+| [`documents/`](documents) | User and developer guides, technical references, and historical records. |
 
 The [architecture reference](documents/references/architecture.md) explains the boundaries and data flow. For specific behavior, follow its links to authentication, state management, database, and calculation documentation.
 

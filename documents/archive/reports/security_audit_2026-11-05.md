@@ -1,6 +1,6 @@
 # Security audit — 5 November 2026
 
-This records the local baseline assessment in [#959](https://github.com/fisma-benefit-app/benefit-app/issues/959), performed by the project maintainer with AI assistance. [#981](https://github.com/fisma-benefit-app/benefit-app/issues/981) tracks this archive and the [repeatable audit guide](../guides/security_audit.md). It is a historical assessment of specified artifacts, not a statement that current or deployed Benefit is secure.
+This records the local baseline assessment in [#959](https://github.com/fisma-benefit-app/benefit-app/issues/959), performed by the project maintainer with AI assistance. [#981](https://github.com/fisma-benefit-app/benefit-app/issues/981) tracks this archive and the [repeatable audit guide](../../guides/security_audit.md). It is a historical assessment of specified artifacts, not a statement that current or deployed Benefit is secure.
 
 The assessment combined source review, controlled local requests, a small automated ZAP pilot, container scanning, a user-operated Burp exercise, and spreadsheet verification. Findings were separated into remediation issues. After the initial password-route fix, the maintainer chose to finish assessment before making further fixes.
 
@@ -43,7 +43,7 @@ A later documentation configuration check on the same day confirmed secret
 scanning **and push protection enabled**; non-provider patterns and validity
 checks remained disabled. This supersedes the earlier push-protection snapshot
 for current operation, not the historical evidence. No setting was changed by
-the documentation PR. See the guide's [current configuration](../guides/security_audit.md#current-automated-security-configuration).
+the documentation PR. See the guide's [current configuration](../../guides/security_audit.md#current-automated-security-configuration).
 
 An early statement that Playwright was absent was corrected: it exists at `4c98b570`, including login and serial own-project lifecycle tests; inspected deployment CI runs login with Chromium. No complete browser security suite or hosted E2E execution was inferred.
 
@@ -94,7 +94,7 @@ Final local validation used custom serial replay through ZAP's API, **not automa
 
 ### Trivy adoption and priority triage
 
-The maintainer chose Trivy permanently. [PR #977](https://github.com/fisma-benefit-app/benefit-app/pull/977) added final-image scanning and [its operating guide](../guides/trivy.md). Trivy **0.76.1** scanned both built production images, without starting an application/database or publishing images. The adoption run successfully uploaded high/critical SARIF results. Vulnerabilities remain **report-only**; scanner/build/report errors fail the workflow. A green run does not mean zero findings.
+The maintainer chose Trivy permanently. [PR #977](https://github.com/fisma-benefit-app/benefit-app/pull/977) added final-image scanning and [its operating guide](../../guides/trivy.md). Trivy **0.76.1** scanned both built production images, without starting an application/database or publishing images. The adoption run successfully uploaded high/critical SARIF results. Vulnerabilities remain **report-only**; scanner/build/report errors fail the workflow. A green run does not mean zero findings.
 
 | Adoption scan target | Critical | High | Medium | Low | Unknown |
 | --- | ---: | ---: | ---: | ---: | ---: |

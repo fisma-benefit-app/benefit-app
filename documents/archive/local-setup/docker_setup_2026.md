@@ -1,4 +1,4 @@
-> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../guides/local_development.md). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
+> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../../guides/local_development.md). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
 
 # Docker Guide
 
@@ -6,7 +6,7 @@ This guide explains how to run the Benefit App locally using Docker. It covers b
 
 ## 1. Prerequisites
 
-**New here?** See the project [README](../../README.md#setting-up-development-environment) to get started!
+**New here?** See the project [README](../../../README.md#setting-up-development-environment) to get started!
 
 - [Docker Desktop](https://docs.docker.com/desktop/) installed and running.
 
@@ -21,7 +21,7 @@ docker --version
 - `docker-compose.yaml` (root) – defines services: database, backend, frontend.
 - `backend/Dockerfile.dev` – builds and runs the Spring Boot backend with Gradle.
 - `frontend/Dockerfile.dev` – builds and runs the Vite frontend.
-- `docker-compose.prod.yaml`, `backend/Dockerfile`, `frontend/Dockerfile` – the production-style stack for a self-hosted server. Not for local development; see the [deployment guide](self_hosted_deployment_2026-11-27.md#self-hosted-server-with-docker).
+- `docker-compose.prod.yaml`, `backend/Dockerfile`, `frontend/Dockerfile` – the production-style stack for a self-hosted server. Not for local development; see the [deployment guide](../deployment/self_hosted_deployment.md#self-hosted-server-with-docker).
 - `application.yaml` (backend resources) – configures datasource.
   - Local: uses values from docker-compose.yaml
   - Heroku: uses injected environment variables

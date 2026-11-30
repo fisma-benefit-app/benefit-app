@@ -1,4 +1,4 @@
-> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../guides/incident_response.md#caches-target-the-failing-layer). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
+> **Historical document — archived 2026-11-19.** Superseded by [current guidance](../../guides/incident_response.md#caches-target-the-failing-layer). Commands and configuration below may be outdated or destructive; use the current guide for operational work.
 
 # Caching Guide
 

@@ -1,6 +1,6 @@
 # Scalingo Maintenance Guide
 
-How to deploy, check and look after the Scalingo testing environment once it exists. How it was first set up is recorded in the [archived Scalingo setup guide](../archive/scalingo_deployment_2026-11-30.md).
+How to deploy, check and look after the Scalingo testing environment once it exists. How it was first set up is recorded in the [archived Scalingo setup guide](../archive/deployment/scalingo_setup.md).
 
 Written on 2026-11-14. Checked against Scalingo CLI 1.51.1. This guide's commands are written with `Windows OS` in mind.
 
@@ -124,7 +124,7 @@ Useful commands inside: `\d` lists tables, `\d app_users` shows one table's colu
 
 ### Database migrations
 
-Migrations are **manual**. Nothing runs them on deploy. They live in [backend/src/main/resources/migrations/](../../backend/src/main/resources/migrations/), named by date. When a PR adds one, it must be run on the Scalingo database too, or the new backend may fail. For example, a missing migration makes every login fail with `503` and "Login is temporarily unavailable", and the backend logs the database error at `ERROR`.
+Migrations are **manual**. Nothing runs them on deploy. They live in [backend/src/main/resources/migrations/](../../backend/src/main/resources/migrations), named by date. When a PR adds one, it must be run on the Scalingo database too, or the new backend may fail. For example, a missing migration makes every login fail with `503` and "Login is temporarily unavailable", and the backend logs the database error at `ERROR`.
 
 1. Take a backup (see [Backups](#backups)).
 2. Read the migration file, so you know what it changes.
@@ -219,7 +219,7 @@ Before a sprint review, or about once every month:
 
 ## See also
 
-- [Archived Scalingo setup guide](../archive/scalingo_deployment_2026-11-30.md): how the environment was first set up
+- [Archived Scalingo setup guide](../archive/deployment/scalingo_setup.md): how the environment was first set up
 - [Deployment guide](./hosted_deployment.md#scalingo-testing-environment): how the Scalingo frontend is built and published
 - [Database guide](./database.md): profiles, seeding and migrations
 - [Scalingo documentation](https://doc.scalingo.com)
