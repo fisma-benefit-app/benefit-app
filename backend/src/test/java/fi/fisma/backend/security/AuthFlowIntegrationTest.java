@@ -37,6 +37,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.dao.InvalidDataAccessResourceUsageException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -74,6 +75,7 @@ class AuthFlowIntegrationTest {
   @Autowired private JwtDecoder jwtDecoder;
 
   @MockitoSpyBean private JwtEncoder jwtEncoder;
+  @MockitoSpyBean private UserDetailsServiceImpl userDetailsService;
   @Autowired private TokenService tokenService;
   @Autowired private AppUserService appUserService;
   @Autowired private PlatformTransactionManager transactionManager;
@@ -303,6 +305,21 @@ class AuthFlowIntegrationTest {
         .perform(basicLogin(unknownUsername, "wrong-password"))
         .andExpect(status().isTooManyRequests());
     assertThat(loginAttemptThrottleService.isBlocked(unknownUsername)).isTrue();
+  }
+
+  @Test
+  void databaseErrorDuringLoginIsServiceUnavailableNotBadCredentials() throws Exception {
+    // E.g. a missing migration: the query fails, the credentials are fine.
+    doThrow(new InvalidDataAccessResourceUsageException("column does not exist"))
+        .when(userDetailsService)
+        .loadUserByUsername(username);
+
+    mockMvc
+        .perform(basicLogin(username, PASSWORD))
+        .andExpect(status().isServiceUnavailable())
+        .andExpect(
+            jsonPath("$.error").value("Login is temporarily unavailable. Please try again later."));
+    assertThat(loginAttemptThrottleService.isBlocked(username)).isFalse();
   }
 
   private static MockHttpServletRequestBuilder basicLogin(String username, String password) {
