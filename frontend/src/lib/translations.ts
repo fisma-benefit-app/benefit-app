@@ -10,6 +10,8 @@ export const translations = {
       UNAUTHORIZED: "Invalid username or password.",
       TOO_MANY_LOGIN_ATTEMPTS:
         "Too many failed login attempts. Please try again in one minute.",
+      LOGIN_UNAVAILABLE:
+        "Login is temporarily unavailable. Please try again later.",
     },
     scrollToTop: {
       tooltip: "Scroll to top",
@@ -480,6 +482,8 @@ export const translations = {
       UNAUTHORIZED: "Virheellinen käyttäjätunnus tai salasana.",
       TOO_MANY_LOGIN_ATTEMPTS:
         "Liian monta epäonnistunutta kirjautumisyritystä. Yritä uudelleen minuutin kuluttua.",
+      LOGIN_UNAVAILABLE:
+        "Kirjautuminen ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen.",
     },
     scrollToTop: {
       tooltip: "Siirry ylös",

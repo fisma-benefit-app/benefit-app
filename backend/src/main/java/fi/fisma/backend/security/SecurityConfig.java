@@ -29,6 +29,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.LockedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -190,6 +191,17 @@ public class SecurityConfig {
                                 .getWriter()
                                 .write(
                                     "{\"error\":\"Too many failed login attempts. Please try again later.\"}");
+                            return;
+                          }
+                          // E.g. a database error while loading the user: not the user's fault.
+                          if (exception instanceof AuthenticationServiceException) {
+                            log.error("Login failed: authentication service error", exception);
+                            response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+                            response.setContentType("application/json");
+                            response
+                                .getWriter()
+                                .write(
+                                    "{\"error\":\"Login is temporarily unavailable. Please try again later.\"}");
                             return;
                           }
                           response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
