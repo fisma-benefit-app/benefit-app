@@ -7,7 +7,7 @@ DROP TABLE IF EXISTS calculation_report_comments, comments, project_comments, pr
 CREATE TABLE IF NOT EXISTS revoked_tokens
 (
     jti         VARCHAR PRIMARY KEY,
-    expires_at  TIMESTAMP WITH TIME ZONE NOT NULL
+    expires_at  TIMESTAMP WITHOUT TIME ZONE NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS app_users

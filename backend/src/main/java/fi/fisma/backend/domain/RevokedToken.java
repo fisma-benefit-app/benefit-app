@@ -1,6 +1,7 @@
 package fi.fisma.backend.domain;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -14,6 +15,7 @@ public class RevokedToken {
   @Column(name = "jti", nullable = false)
   private String jti;
 
+  @Convert(converter = InstantUtcTimestampConverter.class)
   @Column(name = "expires_at", nullable = false)
   private Instant expiresAt;
 
