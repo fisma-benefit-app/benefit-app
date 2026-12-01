@@ -55,8 +55,6 @@ The backend and frontend are deployed separately, both by hand. **Deploying the 
 6. **Publish the frontend:** open [Publish production frontend](https://github.com/fisma-benefit-app/benefit-app/actions/workflows/run-deployments.yml), click **Run workflow**, keep `main` selected, paste the SHA into `backend_sha` and run it.
 7. **Check the result:** when the workflow finishes, check that [version.json](https://fisma-benefit-app.github.io/benefit-app/version.json) shows the same SHA, then log in to the [app](https://fisma-benefit-app.github.io/benefit-app/) and open a project.
 
-The [deployment guide](documents/guides/hosted_deployment.md#production-deployments) has the details and what to do if a step fails.
-
 ## Services and environments
 
 | Service | Open |
