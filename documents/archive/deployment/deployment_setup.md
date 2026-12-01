@@ -2,7 +2,7 @@
 
 This document explains how the backend and frontend deployments are configured. It covers Heroku setup for the backend and GitHub Pages setup for the frontend, as well as decisions such as the private credentials repository and enforcing Java 21.
 
-For a step-by-step guide on how to deploy backend and frontend, see the [Deployment Guide](../guides/deployment_guide.md).
+For a step-by-step guide on how to deploy backend and frontend, see the [Deployment Guide](../../guides/hosted_deployment.md).
 
 ## Backend: Heroku Deployment
 
@@ -22,26 +22,26 @@ heroku logs --tail --app fisma-benefit-app
    - Select region (Europe)
    - Click Create app
 
-<img src="../img/images_for_guides/backend_heroku_deployment_create_app.png" />
+<img src="../img/guides/backend_heroku_deployment_create_app.png" />
 
 2. Configure Settings → Config Vars
    - Click Reveal Config Vars
    - Add database credentials as key-value pairs
 
-<img src="../img/images_for_guides/backend_heroku_deployment_config_vars.png" />
+<img src="../img/guides/backend_heroku_deployment_config_vars.png" />
 
-<img src="../img/images_for_guides/backend_heroku_deployment_key_value_pairs.png" />
+<img src="../img/guides/backend_heroku_deployment_key_value_pairs.png" />
 
 3. Configure Deploy → GitHub Repository
    - Select GitHub as the deployment method
    - Connect repo loota/fisma-backend-alt
    - Select branch and click Deploy Branch
 
-<img src="../img/images_for_guides/backend_heroku_deployment_deploy_branch.png" />
+<img src="../img/guides/backend_heroku_deployment_deploy_branch.png" />
 
 4. After pushing updates to GitHub, deploy manually from Heroku.
 
-<img src="../img/images_for_guides/backend_heroku_deployment_updating_backend_by_deploy_branch.png" />
+<img src="../img/guides/backend_heroku_deployment_updating_backend_by_deploy_branch.png" />
 
 ### Why We Have a Separate `backend-credentials` Repo
 

@@ -79,6 +79,10 @@ public class TokenController {
             description = "Too many failed login attempts",
             content = @Content(mediaType = "application/json", schema = @Schema(type = "object"))),
         @ApiResponse(
+            responseCode = "503",
+            description = "Login is temporarily unavailable, e.g. because of a database error",
+            content = @Content(mediaType = "application/json", schema = @Schema(type = "object"))),
+        @ApiResponse(
             responseCode = "500",
             description = "Failed to encode the token",
             content = @Content)

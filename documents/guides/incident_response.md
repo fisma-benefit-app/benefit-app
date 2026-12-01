@@ -75,15 +75,15 @@ scalingo --app benefit --region osc-fr1 restart
 
 ```
 
-For local development, backend startup under `dev` deletes and reseeds data. Follow [development troubleshooting](development.md#troubleshoot-by-symptom) instead of applying server procedures blindly.
+For local development, backend startup under `dev` deletes and reseeds data. Follow [development troubleshooting](local_development.md#troubleshoot-by-symptom) instead of applying server procedures blindly.
 
-If an incident began with a deployment, identify the last working revision and compare schema/configuration requirements before rolling back. Use the provider's release/deployment controls and the [deployment guide](deployment_guide.md); coordinate the frontend and backend revisions. A [Scalingo rollback](https://doc.scalingo.com/platform/app/rollback) redeploys the backend revision. Check database compatibility and restore the matching frontend separately if needed.
+If an incident began with a deployment, identify the last working revision and compare schema/configuration requirements before rolling back. Use the provider's release/deployment controls and the [deployment guide](hosted_deployment.md); coordinate the frontend and backend revisions. A [Scalingo rollback](https://doc.scalingo.com/platform/app/rollback) redeploys the backend revision. Check database compatibility and restore the matching frontend separately if needed.
 
 ## Caches: target the failing layer
 
 A browser hard reload is the first step for stale assets. Clearing site storage also removes the saved login; preserve unsaved work first. Runtime data errors and incorrect calculations need investigation, not a cache purge. Benefit does not enable a Spring application cache by default.
 
-For local Vite and Gradle build problems, use [development cache guidance](development.md#caches-and-build-artifacts). Avoid whole-machine Docker prune or deleting database volumes during hosted recovery.
+For local Vite and Gradle build problems, use [development cache guidance](local_development.md#caches-and-build-artifacts). Avoid whole-machine Docker prune or deleting database volumes during hosted recovery.
 
 ### Scalingo deployment cache
 
@@ -93,7 +93,7 @@ If a build fails because of stale cached artifacts, clear the deployment cache f
 scalingo --app benefit-testing --region osc-fr1 deployment-delete-cache
 ```
 
-The [cache reset](https://doc.scalingo.com/platform/deployment/cache) applies to the next build. Redeploy the intended revision through the [deployment guide](deployment_guide.md).
+The [cache reset](https://doc.scalingo.com/platform/deployment/cache) applies to the next build. Redeploy the intended revision through the [deployment guide](hosted_deployment.md).
 
 ## Protect data while recovering
 

@@ -1,6 +1,6 @@
 # Scalingo Maintenance Guide
 
-How to deploy, check and look after the Scalingo testing environment once it exists. For setting it up from scratch, see the [Scalingo deployment guide](./scalingo_deployment.md).
+How to deploy, check and look after the Scalingo testing environment once it exists. How it was first set up is recorded in the [archived Scalingo setup guide](../archive/deployment/scalingo_setup.md).
 
 Written on 2026-11-14. Checked against Scalingo CLI 1.51.1. This guide's commands are written with `Windows OS` in mind.
 
@@ -89,11 +89,28 @@ This may print nothing for a while. That's normal. Check with `ps` that `CREATED
 
 ## Environment variables
 
-The full list and what each one is for is in [step 5 of the deployment guide](./scalingo_deployment.md#5-set-the-apps-environment-variables).
+Set them in the dashboard: app → **Environment** tab. Don't put quotes around the values.
+
+| Name | Value |
+|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://<host>:<port>/<database>?sslmode=prefer`, built from the [connection details](#connection-details) |
+| `SPRING_DATASOURCE_USERNAME` | the database username |
+| `SPRING_DATASOURCE_PASSWORD` | the database password |
+| `JWT_PRIVATE_KEY` | this environment's own key, never another environment's. Generate one in Git Bash with `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048` |
+| `PROJECT_DIR` | `backend` |
+| `CORS_ALLOWED_ORIGINS` | `https://fisma-benefit-app-testing.github.io` for testing. Comma-separated `scheme://host[:port]`, no path |
+| `API_DEBUG` | `always`. Testing only |
+| `API_DEBUG_LEVEL` | `debug`. Testing only |
 
 - A change takes effect only after a **restart** or deploy.
-- `JWT_PRIVATE_KEY` spans several lines. Set it in the dashboard, not with `env-set`.
+- `JWT_PRIVATE_KEY` spans several lines. Set it in the dashboard, not with `env-set`. Paste the whole block, from `-----BEGIN PRIVATE KEY-----` to `-----END PRIVATE KEY-----`. If login fails or the backend complains about the key at startup, check this value first.
 - `SCALINGO_POSTGRESQL_URL` and `DATABASE_URL` belong to the database add-on. Don't edit or delete them.
+
+### Connection details
+
+The database's connection details are in the app's `SCALINGO_POSTGRESQL_URL` variable (app → **Environment** tab), in the form `postgres://<username>:<password>@<host>:<port>/<database>?sslmode=prefer`. The database's own dashboard masks the password as `<password>`; the app's Environment tab shows the real one.
+
+If you reset the database password (app → **Resources** → PostgreSQL add-on → **Users**), `SCALINGO_POSTGRESQL_URL` and `DATABASE_URL` update automatically, but `SPRING_DATASOURCE_PASSWORD` doesn't: update it by hand and restart. The same goes for `SPRING_DATASOURCE_URL` if the host or port changes.
 
 ## Database
 
@@ -107,7 +124,7 @@ Useful commands inside: `\d` lists tables, `\d app_users` shows one table's colu
 
 ### Database migrations
 
-Migrations are **manual**. Nothing runs them on deploy. They live in [backend/src/main/resources/migrations/](../../backend/src/main/resources/migrations/), named by date. When a PR adds one, it must be run on the Scalingo database too, or the new backend may fail. For example, missing role migrations made every login fail with `401 UNAUTHORIZED`.
+Migrations are **manual**. Nothing runs them on deploy. They live in [backend/src/main/resources/migrations/](../../backend/src/main/resources/migrations), named by date. When a PR adds one, it must be run on the Scalingo database too, or the new backend may fail. For example, a missing migration makes every login fail with `503` and "Login is temporarily unavailable", and the backend logs the database error at `ERROR`.
 
 1. Take a backup (see [Backups](#backups)).
 2. Read the migration file, so you know what it changes.
@@ -148,7 +165,26 @@ When the CLI says `Your Scalingo client (...) is out-of-date`, update it. `scali
 
 If Windows says *"An Application Control policy has blocked this file"*, Smart App Control blocked the new exe, which might happen with new releases that Windows doesn't trust yet. If this happens to you, put the old version exe back to keep working (if it was removed, redownload it). The old version still works; the out-of-date message is only a warning.
 
-If the CLI says you're not logged in, or the API token stops working, log in again as in [step 2 of the deployment guide](./scalingo_deployment.md#2-log-in-to-the-cli-with-an-api-token).
+## Logging in to the CLI
+
+If the CLI says you're not logged in, or the API token stops working, log in again.
+
+An account created with an email and password can use:
+
+```powershell
+scalingo login
+```
+
+An account created with "Sign in with GitHub" has no Scalingo password and needs an API token:
+
+1. Log in to the [dashboard](https://dashboard.scalingo.com), open your account settings (top right) → **API tokens** → create a new token. Copy it right away; it's shown only once.
+2. Log in:
+
+   ```powershell
+   scalingo login --api-token <your-api-token>
+   ```
+
+The token gives full access to your account. Treat it like a password, and revoke it under **API tokens** if it ever leaks.
 
 ## Access
 
@@ -158,13 +194,14 @@ scalingo --app benefit-testing --region osc-fr1 collaborators-add <email>
 scalingo --app benefit-testing --region osc-fr1 collaborators-remove <email>
 ```
 
-When someone leaves the team, remove them here and have them revoke their API tokens. When the team changes, also update the testing GitHub organization, as described in the [deployment guide](./deployment_guide.md#testing-github-pages-site).
+When someone leaves the team, remove them here and have them revoke their API tokens. When the team changes, also update the testing GitHub organization, as described in the [deployment guide](./hosted_deployment.md#testing-github-pages-site).
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Login fails with `401 UNAUTHORIZED` | A migration hasn't been run, or `JWT_PRIVATE_KEY` is wrong | Check the logs. Run the missing migrations. Check the key |
+| Login says *Login is temporarily unavailable* (`503`) | A migration hasn't been run, or the database is unreachable | Check the logs for the `ERROR` entry. Run the missing migrations |
+| Login fails with `401 UNAUTHORIZED` for a known-good account | Wrong credentials, or the account was deleted | Check the username and password. Check the user exists in `app_users` |
 | Frontend says *Cannot reach server* | The backend is down, or CORS blocks the frontend | Check the health URL and `ps`. Check that `CORS_ALLOWED_ORIGINS` is the frontend URL.
 | Testing is behind `main` | The deployment failed or is still running | Check the Deploy Scalingo testing workflow and compare `deployments` with `main` |
 | `restart` prints nothing | Normal; it's waiting on the platform | Check `ps` or the dashboard |
@@ -182,7 +219,7 @@ Before a sprint review, or about once every month:
 
 ## See also
 
-- [Scalingo deployment guide](./scalingo_deployment.md): first-time setup
-- [Deployment guide](./deployment_guide.md#scalingo-testing-environment): how the Scalingo frontend is built and published
+- [Archived Scalingo setup guide](../archive/deployment/scalingo_setup.md): how the environment was first set up
+- [Deployment guide](./hosted_deployment.md#scalingo-testing-environment): how the Scalingo frontend is built and published
 - [Database guide](./database.md): profiles, seeding and migrations
 - [Scalingo documentation](https://doc.scalingo.com)

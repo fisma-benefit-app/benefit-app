@@ -5,7 +5,7 @@ This guide explains how Benefit logs users in and keeps them logged in. It follo
 - **Database → API → browser:** a username and password row in `app_users` becomes a signed JWT.
 - **Browser → API → database:** each later request carries that JWT, and the backend uses it to find the user's data again.
 
-The [November 2026 audit](../archive/security_audit_2026-11-05.md) identified a
+The [November 2026 audit](../archive/reports/security_audit_2026-11-05.md) identified a
 Bearer-scheme casing bypass ([#985](https://github.com/fisma-benefit-app/benefit-app/issues/985)),
 now covered by shared token resolution and regression tests.
 Password changes invalidate every session, including the current one, through
@@ -123,6 +123,9 @@ Failure responses:
 | Unknown or soft-deleted username (`UsernameNotFoundException`) | `401 {"error":"Unauthorized"}`                                            |
 | Wrong password (`BadCredentialsException`)                     | `401 {"error":"Unauthorized"}`                                            |
 | 5th wrong password for a username, or any attempt while locked | `429 {"error":"Too many failed login attempts. Please try again later."}` |
+| Error while loading the user, e.g. a database error (`InternalAuthenticationServiceException`) | `503 {"error":"Login is temporarily unavailable. Please try again later."}`, logged at `ERROR` |
+
+A `503` doesn't count as a failed attempt, so it never leads to a lockout.
 
 The lockout lasts until 60 seconds have passed since the last failed attempt (`LoginAttemptThrottleService`: `MAX_ATTEMPTS = 5`, `WINDOW_SECONDS = 60`). The counters are kept per username, in memory.
 

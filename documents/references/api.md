@@ -201,6 +201,7 @@ The token is also returned in `Authorization: Bearer <JWT>`. `expiresIn` is in s
 | `403` | The Basic sign-in header is missing or the origin is rejected. | Send `X-Benefit-Login: 1`; check the browser origin configuration. |
 | `429` | Too many failed sign-in attempts. | Stop retrying immediately and wait before trying again. |
 | `500` | Token issuance failed. | Retry later; investigate backend logs if it persists. |
+| `503` | The backend could not check the credentials, e.g. because of a database error such as a missing migration. The credentials may be correct. | Retry later. Operators: check the backend logs for the `ERROR` entry. |
 
 #### Renew an existing session
 

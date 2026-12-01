@@ -2,7 +2,7 @@
 
 Use this guide to run the app, make a first change, and diagnose local setup problems. Commands use a POSIX shell such as Bash; on Windows, WSL2 provides that environment. The default Docker setup does not require Java or Node.js on the host. Host-side development and checks do.
 
-For hosted environments, follow [deployment guidance](deployment_guide.md). For branch and PR expectations, read [Contributing](contributing.md).
+For hosted environments, follow [deployment guidance](hosted_deployment.md). For branch and PR expectations, read [Contributing](contributing.md).
 
 ## Choose your setup
 

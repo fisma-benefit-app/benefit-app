@@ -1,6 +1,6 @@
 # Security audit guide
 
-Use this workflow for a bounded Benefit security assessment: agree scope, evaluate a small pilot, collect evidence, then fix and retest confirmed findings. The [5 November 2026 archive](../archive/security_audit_2026-11-05.md) records what actually ran and its limitations. Commands below are a reusable starting procedure, not evidence that a future revision has passed.
+Use this workflow for a bounded Benefit security assessment: agree scope, evaluate a small pilot, collect evidence, then fix and retest confirmed findings. The [5 November 2026 archive](../archive/reports/security_audit_2026-11-05.md) records what actually ran and its limitations. Commands below are a reusable starting procedure, not evidence that a future revision has passed.
 
 ## 1. Agree scope and security expectations
 

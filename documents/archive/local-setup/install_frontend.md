@@ -56,7 +56,7 @@ via following URL:
 
 You should get similar web page as the below picture:
 
-![UI of login page for Benefit-app.](./img/images_for_manuals/UI_login_page.png)
+![UI of login page for Benefit-app.](../img/guides/UI_login_page_old_version.png)
 
 ## 2. Components
 

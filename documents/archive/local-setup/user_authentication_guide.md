@@ -14,7 +14,7 @@ We created tables for user account's attributes
 and their type is _schema.sql_ file, i.e.
 ´create table if not exists app_user´ at codeline 3.
 
-![creating app user table in the schema sql-file](img/images_for_manuals/schema_sql_app_user_creation.png)
+![creating app user table in the schema sql-file](../../img/images_for_guides/schema_sql_app_user_creation.png)
 
 Image: Creating app.user -table in schema.sql file.
 
@@ -22,7 +22,7 @@ Then we manually stored values for id, name
 and password of user accounts in our _data.sql_
 file, i.e. _app_user_ table at codeline 6.
 
-![app user table in the data sql-file](img/images_for_manuals/data_sql_app_user_table.png)
+![app user table in the data sql-file](../img/guides/data_sql_app_user_table.png)
 
 Image: Inserting value to app.user -table in data.sql file.
 
@@ -38,18 +38,18 @@ we have following important files handling user account's data in Java:
 AppUser.java has the constructor _AppUser_ with three essential
 variables: **id**, **username** and **password**.
 
-![img.png](img/images_for_manuals/Java_AppUser_constructor.png)
+![img.png](../../img/images_for_guides/Java_AppUser_constructor.png)
 Image: AppUser.java
 
 AppUserController.java has functionalities such as updating password
 for a AppUser and deleting a AppUser.
 
-![img.png](img/images_for_manuals/Java_AppUserController.png)
+![img.png](../img/guides/Java_AppUserController.png)
 Image: AppUserController.java
 
 AppUserRepository.java has method for finding a AppUser by their username.
 
-![img.png](img/images_for_manuals/Java_AppUserRepository.png)
+![img.png](../img/guides/Java_AppUserRepository.png)
 Image: AppUserRepository.java
 
 **C) TODO: Give a more precise description how the login tokens are handled during user login session, from which database to which API endpoint.**

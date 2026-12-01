@@ -72,4 +72,4 @@ npm run deploy
 
 You can view and check GitHub Pages deployment changes in github repository **settings** and the **pages** section
 
-![image](img/images_for_manuals/github_pages_deployment.png)
+![image](../img/guides/github_pages_deployment.png)

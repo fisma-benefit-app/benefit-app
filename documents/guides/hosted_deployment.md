@@ -25,7 +25,7 @@ To rotate the key, generate an Ed25519 key pair, add the new public key under **
 ### Scalingo setup
 
 - App: [`benefit-testing` in `osc-fr1`](https://dashboard.scalingo.com/apps/osc-fr1/benefit-testing). API: `https://benefit-testing.osc-fr1.scalingo.io`.
-- Set `PROJECT_DIR=backend` and configure the testing PostgreSQL add-on, `SPRING_DATASOURCE_*` variables, and testing `JWT_PRIVATE_KEY` as described in the [Scalingo setup guide](scalingo_deployment.md).
+- Set `PROJECT_DIR=backend` and configure the testing PostgreSQL add-on, `SPRING_DATASOURCE_*` variables, and testing `JWT_PRIVATE_KEY` as described in [Scalingo maintenance](scalingo_maintenance.md#environment-variables).
 - Set `CORS_ALLOWED_ORIGINS` to include `https://fisma-benefit-app-testing.github.io`, then restart or redeploy the app. The value is an origin without a path.
 - In **Deploy → Configuration**, link `fisma-benefit-app/benefit-app` and enable **Automatic deploy** for `main`.
 - Initialize the testing database and provision a dedicated Playwright user that can create and delete its own projects. [Scalingo maintenance](scalingo_maintenance.md) covers logs, backups, and manual migrations.

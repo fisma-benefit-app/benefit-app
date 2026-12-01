@@ -43,7 +43,7 @@ It is a software tool designed for estimating the size of a software project,
 which calculates function points for navigation and queries, external interfaces,
 inputs and outputs. Based on these, it helps estimate the project's budget and costs.
 
-![Benefit-app's frontend UI page, taken on May 14 2025](/documents/img/images_for_manuals/UI_project_page_14_05_2025.png)
+![Benefit-app's frontend UI page, taken on May 14 2025](../img/guides/UI_project_page_14_05_2025.png)
 
 Picture 1: A visual representation of the Benefit application's UI. [TODO: Update placeholder!]
 
@@ -158,7 +158,7 @@ Tests are configured in the file **backend/build.gradle**
 
 The structure of Benefit's SQL database is shown in the diagram below:
 
-![Database diagram.](/documents/img/images_for_manuals/database_diagram.png)
+![Database diagram.](../img/guides/database_diagram.png)
 
 Picture #: Diagram of Benefit's database.
 
@@ -230,13 +230,13 @@ https://fisma-benefit-app.github.io/benefit-app/#/login
 The _login site_, which is linked to App user's account information
 from database is working fine.
 
-![Benefit-app's frontend login page UI, taken on May 14 2025](/documents/img/images_for_manuals/UI_login_page_14_05_2025.png)
+![Benefit-app's frontend login page UI, taken on May 14 2025](../img/guides/UI_login_page_14_05_2025.png)
 
 The _new project site_ with functionalities suching creating a new project,
 saving project and its version, export project into CSV and PDF, etc.
 is working fine.
 
-![Benefit-app's frontend project page UI, taken on May 14 2025](/documents/img/images_for_manuals/UI_project_page_14_05_2025.png)
+![Benefit-app's frontend project page UI, taken on May 14 2025](../img/guides/UI_project_page_14_05_2025.png)
 
 Below is a demo of the Benefit-app, recorded on May 14 2025.
 Demo was splitted into two parts due memory size limitation in md-files.

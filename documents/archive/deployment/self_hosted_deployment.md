@@ -1,8 +1,8 @@
-> **Historical document — archived 2026-11-27.** This procedure is no longer maintained; use the [current deployment guide](../guides/deployment_guide.md) for active environments.
+> **Historical document — archived 2026-11-27.** This procedure is no longer maintained; use the [current deployment guide](../../guides/hosted_deployment.md) for active environments.
 
 ## Self-hosted server with Docker
 
-For a server of your own (e.g. UpCloud) instead of Scalingo and GitHub Pages, run the whole stack from `docker-compose.prod.yaml`. For a step-by-step walkthrough from an empty server to a working login, see the [UpCloud deployment guide](./upcloud_deployment_2026-11-27.md).
+For a server of your own (e.g. UpCloud) instead of Scalingo and GitHub Pages, run the whole stack from `docker-compose.prod.yaml`. For a step-by-step walkthrough from an empty server to a working login, see the [UpCloud deployment guide](./upcloud_deployment.md).
 
 ```bash
 docker compose -f docker-compose.prod.yaml up -d --build
@@ -28,8 +28,8 @@ Only port 80 (and 22 for SSH) has to be open in the UpCloud firewall. The backen
 
 Things to know:
 
-- To update a running server, use `./update_server.sh`. It pulls, builds, backs up the database, applies new migrations and restarts. See [Updating](./upcloud_deployment_2026-11-27.md#updating-to-a-newer-version) in the UpCloud guide.
-- A new database volume starts **empty**. The backend doesn't create tables or the first user. Load `schema-dev.sql` without its `DROP TABLE` line (it already includes every migration) and insert the first user by hand, as in [step 5 of the UpCloud guide](./upcloud_deployment_2026-11-27.md#5-create-the-database-schema-and-first-user).
+- To update a running server, use `./update_server.sh`. It pulls, builds, backs up the database, applies new migrations and restarts. See [Updating](./upcloud_deployment.md#updating-to-a-newer-version) in the UpCloud guide.
+- A new database volume starts **empty**. The backend doesn't create tables or the first user. Load `schema-dev.sql` without its `DROP TABLE` line (it already includes every migration) and insert the first user by hand, as in [step 5 of the UpCloud guide](./upcloud_deployment.md#5-create-the-database-schema-and-first-user).
 - On a 1 GB server the Gradle build can run out of memory. Add swap before building if it gets killed.
 - Building on the host instead of in Docker needs the **JDK** (`openjdk-21-jdk-headless`). The JRE alone gives the same `Cannot find a Java installation` error.
 
