@@ -18,16 +18,51 @@ Benefit is a function point analysis tool for the **FiSMA 1.1 method**. Use it t
 
 Developed in collaboration with [FiSMA ry](https://www.fisma.fi/) and [Haaga-Helia University of Applied Sciences](https://www.haaga-helia.fi/en).
 
-## Service down or behaving unexpectedly?
+## Production
 
-Start with the [incident response guide](documents/guides/incident_response.md). It walks through identifying the environment, checking health and logs, choosing a recovery action, and confirming the service works again. You do not need to understand the architecture first.
+Something wrong in production? Everything you need to start is here. For further help, the [incident response guide](documents/guides/incident_response.md) walks through the rest: checking health and logs, choosing a recovery action, and confirming the service works again.
+
+| What | Where |
+| --- | --- |
+| The app | [https://fisma-benefit-app.github.io/benefit-app/](https://fisma-benefit-app.github.io/benefit-app/) |
+| Scalingo dashboard (backend) | [https://dashboard.scalingo.com/apps/osc-fr1/benefit](https://dashboard.scalingo.com/apps/osc-fr1/benefit), or `scalingo --app benefit --region osc-fr1 dashboard` |
+| Backend logs | [https://dashboard.scalingo.com/apps/osc-fr1/benefit/logs](https://dashboard.scalingo.com/apps/osc-fr1/benefit/logs), or `scalingo --app benefit --region osc-fr1 logs --follow` |
+| Backend health | [https://benefit.osc-fr1.scalingo.io/actuator/health](https://benefit.osc-fr1.scalingo.io/actuator/health) should show `{"status":"UP"}` |
+| Frontend version | [https://fisma-benefit-app.github.io/benefit-app/version.json](https://fisma-benefit-app.github.io/benefit-app/version.json) shows the commit the live frontend was built from |
+
+The frontend is hosted on GitHub Pages and the backend and database on Scalingo. The CLI commands need the [Scalingo CLI](https://doc.scalingo.com/tools/cli/start), logged in with access to the `benefit` app.
+
+### Caches in production
+
+Production has no application cache to flush. The backend doesn't use one, so restarting or flushing won't fix wrong data or calculations.
+
+- **The page looks old or broken after a release:** do a hard reload in the browser (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). If that doesn't work, try to use another browser.
+- **A backend deploy fails with errors about cached build files:** reset Scalingo's deploy cache, then deploy again. **This is rarely the cause.**
+
+  ```bash
+  scalingo --app benefit --region osc-fr1 deployment-delete-cache
+  ```
+
+### Deploy a new version to production
+
+The backend and frontend are deployed separately, both by hand. **Deploying the backend does not update the frontend.** You have to publish the frontend yourself afterwards.
+
+1. **Back up the database:** `scalingo --app benefit --region osc-fr1 --addon postgresql backups-create`, or in the [dashboard](https://dashboard.scalingo.com/apps/osc-fr1/benefit/db/postgresql) open the database add-on, go to **Backups → Logical backups** and click **Trigger manual backup**. 
+2. **Run database migrations**, if the release includes any. See the [database guide](documents/guides/database.md).
+3. **Add new environment variables**, if the release includes any (fairly rare). Add them in the dashboard under **Environment**, or with `scalingo --app benefit --region osc-fr1 env-set NAME=value`. The [maintenance guide](documents/guides/scalingo_maintenance.md#environment-variables) lists the current ones.
+4. **Deploy the backend:** open the [Scalingo dashboard](https://dashboard.scalingo.com/apps/osc-fr1/benefit), open the **Deploy** tab, go to **Manual deploy**, choose the `main` branch and click **Trigger deployment**. From the CLI: `scalingo --app benefit --region osc-fr1 integration-link-manual-deploy main`.
+5. **Wait for the backend:** the deploy must succeed and [backend health](https://benefit.osc-fr1.scalingo.io/actuator/health) must show `UP`. Copy the deploy's full commit SHA from the `GIT REF` column of `scalingo --app benefit --region osc-fr1 deployments`.
+6. **Publish the frontend:** open [Publish production frontend](https://github.com/fisma-benefit-app/benefit-app/actions/workflows/run-deployments.yml), click **Run workflow**, keep `main` selected, paste the SHA into `backend_sha` and run it.
+7. **Check the result:** when the workflow finishes, check that [version.json](https://fisma-benefit-app.github.io/benefit-app/version.json) shows the same SHA, then log in to the [app](https://fisma-benefit-app.github.io/benefit-app/) and open a project.
+
+The [deployment guide](documents/guides/hosted_deployment.md#production-deployments) has the details and what to do if a step fails.
 
 ## Services and environments
 
 | Service | Open |
 | --- | --- |
-| Production | [Benefit](https://fisma-benefit-app.github.io/benefit-app/#/login) |
-| Scalingo testing | [Testing app](https://fisma-benefit-app-testing.github.io/scalingo/#/login) |
+| Production | [fisma-benefit-app.github.io/benefit-app](https://fisma-benefit-app.github.io/benefit-app/#/login) |
+| Scalingo testing | [fisma-benefit-app-testing.github.io/scalingo](https://fisma-benefit-app-testing.github.io/scalingo/#/login) |
 | Local frontend | [localhost:5173/benefit-app/login](http://localhost:5173/benefit-app/login) |
 | Local backend health | [localhost:8080/actuator/health](http://localhost:8080/actuator/health) |
 
@@ -39,16 +74,19 @@ Run Docker commands from the repository root. Hosted log commands require the re
 | --- | --- |
 | Read local backend logs | `docker compose logs -f backend` |
 | Read local frontend logs | `docker compose logs -f frontend`; browser errors appear in DevTools → Console |
-| Read production backend logs | `scalingo --app benefit --region osc-fr1 logs --follow` |
+| Read production backend logs | See [Production](#production) above |
 | Read Scalingo testing backend logs | `scalingo --app benefit-testing --region osc-fr1 logs --follow` |
 | Check hosted health, status, and recent changes | [Environment checks](documents/guides/incident_response.md#identify-and-check-the-environment) |
 | Find build, test, or deployment logs | [GitHub Actions](https://github.com/fisma-benefit-app/benefit-app/actions) |
-| Refresh frontend caches | See [Caches](#caches) below |
-| Deploy or check what is running | [Deployment and operations](documents/guides/hosted_deployment.md) |
+| Refresh frontend caches | Production: [Caches in production](#caches-in-production). Local: [Caches](#caches) below |
+| Deploy production | [Deploy a new version](#deploy-a-new-version-to-production) above |
+| Deploy testing or check what is running | [Deployment and operations](documents/guides/hosted_deployment.md) |
 | Investigate a database problem | [Database guide](documents/guides/database.md); take a backup before changing a hosted database |
 | Report a bug or find known work | [GitHub issues](https://github.com/fisma-benefit-app/benefit-app/issues) |
 
 ### Caches
+
+These are for local development. For production, see [Caches in production](#caches-in-production).
 
 For a stale page, first try a hard reload in the browser. To clear Vite's dependency cache in the Docker development stack, then restart the frontend:
 
