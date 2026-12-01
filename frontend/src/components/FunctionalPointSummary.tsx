@@ -95,8 +95,13 @@ export const FunctionalPointSummary = ({
 
   const handleExportCSV = async () => {
     await saveProject(false); // Save before exporting
+    // Export every version; the open one is taken from the page so unsaved
+    // edits are included.
     downloadProjectComponentsCsv(
-      project,
+      [
+        ...allProjectVersions.filter((version) => version.id !== project.id),
+        project,
+      ],
       translation.csvHeaders,
       translation.functionalClassComponent.classNameOptions,
       translation.functionalClassComponent.componentTypeOptions,
