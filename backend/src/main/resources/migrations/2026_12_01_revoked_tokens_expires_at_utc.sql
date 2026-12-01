@@ -1,0 +1,7 @@
+BEGIN;
+
+ALTER TABLE revoked_tokens
+    ALTER COLUMN expires_at TYPE TIMESTAMP WITHOUT TIME ZONE
+    USING expires_at AT TIME ZONE 'UTC';
+
+COMMIT;
