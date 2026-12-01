@@ -169,6 +169,7 @@ export const translations = {
         "The last person with access cannot be removed. Delete the project instead.",
     },
     csvHeaders: {
+      version: "Version",
       title: "Title",
       description: "Description/Comments",
       className: "Class Name",
@@ -640,6 +641,7 @@ export const translations = {
         "Viimeistä käyttäjää ei voi poistaa. Poista projekti sen sijaan.",
     },
     csvHeaders: {
+      version: "Versio",
       title: "Otsikko",
       description: "Kuvaus/Kommentit",
       className: "Toimintoluokka",
