@@ -371,6 +371,10 @@ export const translations = {
       searchComponentsPlaceholder: "Search components by title",
       componentsSelected: "selected",
       clearSelection: "Clear selection",
+      changeDegreeOfCompletion: "Change completion",
+      setSelectedDegreeOfCompletion:
+        "Set degree of completion for selected components",
+      applyDegreeOfCompletionToSelected: "Apply to selected",
       componentsLabel: "components",
       clickGapToMove:
         "Drag a selected component, or click a highlighted gap, to move them. Shift+click selects a range.",
@@ -845,6 +849,10 @@ export const translations = {
       searchComponentsPlaceholder: "Hae komponentteja otsikon perusteella",
       componentsSelected: "valittu",
       clearSelection: "Tyhjennä valinta",
+      changeDegreeOfCompletion: "Muuta valmistumisastetta",
+      setSelectedDegreeOfCompletion:
+        "Aseta valittujen komponenttien valmistumisaste",
+      applyDegreeOfCompletionToSelected: "Käytä valittuihin",
       componentsLabel: "komponenttia",
       clickGapToMove:
         "Siirrä valitut raahaamalla tai klikkaamalla korostettua väliä. Shift+klikkaus valitsee välin.",

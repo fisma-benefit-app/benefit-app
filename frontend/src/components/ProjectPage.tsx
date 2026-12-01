@@ -493,6 +493,25 @@ export default function ProjectPage() {
     debouncedSaveProject,
   });
 
+  const handleSelectedDegreeOfCompletionChange = (
+    degreeOfCompletion: number,
+  ) => {
+    if (!project || !canEdit) return;
+
+    const updatedComponents = project.functionalComponents.map((component) =>
+      reorder.selectedIds.has(component.id)
+        ? { ...component, degreeOfCompletion }
+        : component,
+    );
+    const updatedProject = {
+      ...project,
+      functionalComponents: updateMlaSubComponents(updatedComponents),
+    };
+
+    setProject(updatedProject);
+    debouncedSaveProject();
+  };
+
   const handleVersionSelect = (e: ChangeEvent<HTMLSelectElement>) => {
     const selectedId: number = Number(e.target.value);
     const selectedProject = sortedProjects.find(
@@ -723,6 +742,9 @@ export default function ProjectPage() {
                 <ComponentSelectionBar
                   count={reorder.selectedCount}
                   onClear={reorder.clearSelection}
+                  onDegreeOfCompletionChange={
+                    handleSelectedDegreeOfCompletionChange
+                  }
                 />
               )}
               <DndContext {...reorder.dndContextProps}>
