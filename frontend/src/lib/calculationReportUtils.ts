@@ -1,4 +1,4 @@
-import { Project, TGenericComponent } from "./types";
+import { CommentResponse, Project, TGenericComponent } from "./types";
 import {
   calculateComponentPointsWithMultiplier,
   calculateTotalPoints,
@@ -67,6 +67,7 @@ const RECEIVED_CLASS_NAME = "Interface service from other applications";
 export const generateCalculationReportPDF = async (
   project: Project,
   oldProject: Project,
+  comments: CommentResponse[],
   printUtilsTranslation: Record<string, string> = {},
   classNameTranslation: Record<string, string> = {},
   componentTypeTranslation: Record<string, string> = {},
@@ -113,45 +114,47 @@ export const generateCalculationReportPDF = async (
   // 2. Text content
   const texts = isFinnish
     ? {
-        subtitle: `${project.projectName}-järjestelmän toimintoluettelo ja toiminnallinen laajuus lisätiedoilla`,
-        totalSize: "Kokonaislaajuus",
-        reportDate: "Raportti luotu",
-        method: "Laskentamenetelmä",
-        methodValue: "FiSMA 1.1 toimintopisteet",
-        methodStandard: "ISO/IEC 29881:2010",
-        projectDetails: "Projektin tiedot",
-        functionList: "Toimintoluettelo",
-        summaries: "Yhteenvedot",
-        mlaComponents: "MLA-alikomponentit",
-        mlaComponentsNote:
-          "Monikerrosarkkitehtuurin (MLA) pääkomponenteista generoidut alikomponentit. Pääkomponentit on listattu toimintoluettelossa.",
-        parentComponent: "Pääkomponentti",
-        totalSubcomponents: "MLA-alikomponentit yhteensä",
-        completionNote:
-          "Valmistumisaste on ajankohdan hetkellä olevien toiminnallisuuksien valmistumisaste, ei siis toiminnon määritysten mukaisen lopullisen valmistumisen aste.",
-        changedNote: "Sinisellä värillä korostettu muuttuneet",
-        rowColours: "Alikomponenttien rivivärit",
-      }
+      subtitle: `${project.projectName}-järjestelmän toimintoluettelo ja toiminnallinen laajuus lisätiedoilla`,
+      totalSize: "Kokonaislaajuus",
+      reportDate: "Raportti luotu",
+      method: "Laskentamenetelmä",
+      methodValue: "FiSMA 1.1 toimintopisteet",
+      methodStandard: "ISO/IEC 29881:2010",
+      projectDetails: "Projektin tiedot",
+      functionList: "Toimintoluettelo",
+      summaries: "Yhteenvedot",
+      mlaComponents: "MLA-alikomponentit",
+      mlaComponentsNote:
+        "Monikerrosarkkitehtuurin (MLA) pääkomponenteista generoidut alikomponentit. Pääkomponentit on listattu toimintoluettelossa.",
+      parentComponent: "Pääkomponentti",
+      totalSubcomponents: "MLA-alikomponentit yhteensä",
+      completionNote:
+        "Valmistumisaste on ajankohdan hetkellä olevien toiminnallisuuksien valmistumisaste, ei siis toiminnon määritysten mukaisen lopullisen valmistumisen aste.",
+      changedNote: "Sinisellä värillä korostettu muuttuneet",
+      rowColours: "Alikomponenttien rivivärit",
+      comments: "Laskentaraportin kommentit",
+    }
     : {
-        subtitle: `Function list and functional size of the ${project.projectName} system with additional information`,
-        totalSize: "Total size",
-        reportDate: "Report created",
-        method: "Calculation method",
-        methodValue: "FiSMA 1.1 function points",
-        methodStandard: "ISO/IEC 29881:2010",
-        projectDetails: "Project details",
-        functionList: "Function list",
-        summaries: "Summaries",
-        mlaComponents: "MLA components",
-        mlaComponentsNote:
-          "Subcomponents generated from the multi-layered architecture (MLA) parent components. The parent components are listed in the function list.",
-        parentComponent: "Parent component",
-        totalSubcomponents: "Total MLA subcomponents",
-        completionNote:
-          "The degree of completion reflects the status of functionalities at the current time, not the final completion according to the specifications.",
-        changedNote: "Changed values are highlighted in blue",
-        rowColours: "Sub-component row colours",
-      };
+      subtitle: `Function list and functional size of the ${project.projectName} system with additional information`,
+      totalSize: "Total size",
+      reportDate: "Report created",
+      method: "Calculation method",
+      methodValue: "FiSMA 1.1 function points",
+      methodStandard: "ISO/IEC 29881:2010",
+      projectDetails: "Project details",
+      functionList: "Function list",
+      summaries: "Summaries",
+      mlaComponents: "MLA components",
+      mlaComponentsNote:
+        "Subcomponents generated from the multi-layered architecture (MLA) parent components. The parent components are listed in the function list.",
+      parentComponent: "Parent component",
+      totalSubcomponents: "Total MLA subcomponents",
+      completionNote:
+        "The degree of completion reflects the status of functionalities at the current time, not the final completion according to the specifications.",
+      changedNote: "Changed values are highlighted in blue",
+      rowColours: "Sub-component row colours",
+      comments: "Calculation report comments",
+    };
 
   // Section title with a rule under it, same look as the overview report's section headings
   const sectionHeading = (
@@ -461,13 +464,13 @@ export const generateCalculationReportPDF = async (
     current: { actual: number; possible: number },
     previous: { actual: number; possible: number },
   ): TableCell[] => [
-    ...spanningCell(label, columnCount - 2, {
-      bold: true,
-      fillColor: PDF_COLORS.tableHeaderFill,
-    }),
-    totalCell(current.actual, previous.actual),
-    totalCell(current.possible, previous.possible),
-  ];
+      ...spanningCell(label, columnCount - 2, {
+        bold: true,
+        fillColor: PDF_COLORS.tableHeaderFill,
+      }),
+      totalCell(current.actual, previous.actual),
+      totalCell(current.possible, previous.possible),
+    ];
 
   componentRows.push(
     totalRow(
@@ -737,6 +740,18 @@ export const generateCalculationReportPDF = async (
           ? [sectionHeading(texts.mlaComponents, 0, true), mlaNotes, mlaTable]
           : []),
         keepTogether({ text: texts.projectDetails, style: "h3" }, projectInfo),
+        // Calculation report comments get their own page at the end, only if there are any.
+        ...(comments.length > 0
+          ? [
+            sectionHeading(texts.comments, 0, true),
+            {
+              ol: comments.map((comment) => ({
+                text: comment.text,
+                margin: [0, 0, 0, 6] as [number, number, number, number],
+              })),
+            },
+          ]
+          : []),
       ],
     }),
     filename,

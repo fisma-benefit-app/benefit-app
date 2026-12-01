@@ -1,5 +1,10 @@
 import { getProjectFamilyKey } from "../lib/projectFamily";
-import { Project, ComponentType, TGenericComponent } from "../lib/types";
+import {
+  Project,
+  ComponentType,
+  TGenericComponent,
+  CommentResponse,
+} from "../lib/types";
 import { downloadProjectComponentsCsv } from "../lib/csvExportUtils";
 import { generateCalculationReportPDF } from "../lib/calculationReportUtils";
 import {
@@ -24,6 +29,7 @@ import ComponentClassIcons from "./ComponentClassIcons.tsx";
 type FunctionalClassComponentProps = {
   project: Project;
   saveProject: (showNotif?: boolean) => Promise<void>;
+  calculationReportComments: CommentResponse[];
 };
 
 // All calculation logic moved to centralizedCalculations.ts
@@ -31,6 +37,7 @@ type FunctionalClassComponentProps = {
 export const FunctionalPointSummary = ({
   project,
   saveProject,
+  calculationReportComments,
 }: FunctionalClassComponentProps) => {
   const translation = useTranslations();
   const { sortedProjects, returnLatestOrPreviousVersion } = useProjects();
@@ -79,6 +86,7 @@ export const FunctionalPointSummary = ({
       await generateCalculationReportPDF(
         project,
         previousOrCurrent,
+        calculationReportComments,
         translation.printUtils,
         translation.functionalClassComponent.classNameOptions,
         translation.functionalClassComponent.componentTypeOptions,
@@ -118,11 +126,10 @@ export const FunctionalPointSummary = ({
             role="tab"
             aria-selected={activeTab === "calculations"}
             onClick={() => setSelectedTab("calculations")}
-            className={`px-4 py-2 font-medium transition-colors ${
-              activeTab === "calculations"
+            className={`px-4 py-2 font-medium transition-colors ${activeTab === "calculations"
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-500 hover:text-gray-700"
-            }`}
+              }`}
           >
             {translation.functionalPointSummary.calculationsTab}
           </button>
@@ -131,11 +138,10 @@ export const FunctionalPointSummary = ({
             role="tab"
             aria-selected={activeTab === "mla"}
             onClick={() => setSelectedTab("mla")}
-            className={`px-4 py-2 font-medium transition-colors ${
-              activeTab === "mla"
+            className={`px-4 py-2 font-medium transition-colors ${activeTab === "mla"
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-500 hover:text-gray-700"
-            }`}
+              }`}
           >
             {translation.functionalPointSummary.mlaDetailsTab}
           </button>
@@ -195,11 +201,11 @@ export const FunctionalPointSummary = ({
                       )}{" "}
                       {group.className
                         ? translation.functionalClassComponent.classNameOptions[
-                            group.className
-                          ]
+                        group.className
+                        ]
                         : translation.functionalPointSummary
-                            .noSelectedClassName}{" "}
-                      {}
+                          .noSelectedClassName}{" "}
+                      { }
                     </b>
                     <br />
                     {group.components.map((groupedTypes, idx) => {
@@ -220,11 +226,11 @@ export const FunctionalPointSummary = ({
                           </span>
                           {groupedTypes.type
                             ? translation.functionalClassComponent
-                                .componentTypeOptions[
-                                groupedTypes.type as ComponentType
-                              ]
+                              .componentTypeOptions[
+                            groupedTypes.type as ComponentType
+                            ]
                             : translation.functionalPointSummary
-                                .noSelectedComponentType}{" "}
+                              .noSelectedComponentType}{" "}
                           <b>{groupedTypes.points.toFixed(2)}</b>{" "}
                           <span className="text-gray-400">
                             / {possiblePointsForType.toFixed(2)}
@@ -250,110 +256,110 @@ export const FunctionalPointSummary = ({
             {/* Subcomponents - with padding */}
             {getGroupedComponents(project.functionalComponents)
               .subComponentGroups.length > 0 && (
-              <div className="pt-4 mt-4 border-t border-gray-300">
-                {getGroupedComponents(
-                  project.functionalComponents,
-                ).subComponentGroups.map((group) => {
-                  const componentCount = group.components.reduce(
-                    (acc, curr) => acc + curr.count,
-                    0,
-                  );
-                  const totalPointsForClass = group.components.reduce(
-                    (acc, curr) => acc + curr.points,
-                    0,
-                  );
+                <div className="pt-4 mt-4 border-t border-gray-300">
+                  {getGroupedComponents(
+                    project.functionalComponents,
+                  ).subComponentGroups.map((group) => {
+                    const componentCount = group.components.reduce(
+                      (acc, curr) => acc + curr.count,
+                      0,
+                    );
+                    const totalPointsForClass = group.components.reduce(
+                      (acc, curr) => acc + curr.points,
+                      0,
+                    );
 
-                  // Collect all subcomponents for this class
-                  const allSubComponentsInThisClass: TGenericComponent[] = [];
-                  project.functionalComponents.forEach((component) => {
-                    if (component.subComponents) {
-                      component.subComponents.forEach((subComponent) => {
-                        if (
-                          (subComponent.className || null) === group.className
-                        ) {
-                          allSubComponentsInThisClass.push(
-                            subComponent as TGenericComponent,
-                          );
-                        }
-                      });
-                    }
-                  });
-
-                  const possiblePointsForClass = calculateTotalPossiblePoints(
-                    allSubComponentsInThisClass,
-                  );
-
-                  return (
-                    <div
-                      key={group.className ?? "no-class"}
-                      className="flex gap-2 sm:gap-5 justify-between w-full pb-3 text-sm sm:text-base"
-                    >
-                      <div>
-                        <b>
-                          <span className="text-blue-600 pr-2">
-                            {componentCount}
-                          </span>{" "}
-                          {group.className && (
-                            <ComponentClassIcons
-                              componentClass={group.className}
-                              componentType={null}
-                              size="sm"
-                            />
-                          )}{" "}
-                          {group.className
-                            ? translation.functionalClassComponent
-                                .classNameOptions[group.className]
-                            : translation.functionalPointSummary
-                                .noSelectedClassName}{" "}
-                          {}
-                        </b>
-                        <br />
-                        {group.components.map((groupedTypes, idx) => {
-                          // Calculate possible points for this specific component type
-                          const componentsOfThisType =
-                            allSubComponentsInThisClass.filter((component) =>
-                              groupedTypes.type === null
-                                ? !component.componentType
-                                : component.componentType === groupedTypes.type,
+                    // Collect all subcomponents for this class
+                    const allSubComponentsInThisClass: TGenericComponent[] = [];
+                    project.functionalComponents.forEach((component) => {
+                      if (component.subComponents) {
+                        component.subComponents.forEach((subComponent) => {
+                          if (
+                            (subComponent.className || null) === group.className
+                          ) {
+                            allSubComponentsInThisClass.push(
+                              subComponent as TGenericComponent,
                             );
-                          const possiblePointsForType =
-                            calculateTotalPossiblePoints(componentsOfThisType);
+                          }
+                        });
+                      }
+                    });
 
-                          return (
-                            <div key={idx}>
-                              <span className="text-blue-500 pr-2">
-                                {groupedTypes.count}{" "}
-                              </span>
-                              {groupedTypes.type
-                                ? translation.functionalClassComponent
+                    const possiblePointsForClass = calculateTotalPossiblePoints(
+                      allSubComponentsInThisClass,
+                    );
+
+                    return (
+                      <div
+                        key={group.className ?? "no-class"}
+                        className="flex gap-2 sm:gap-5 justify-between w-full pb-3 text-sm sm:text-base"
+                      >
+                        <div>
+                          <b>
+                            <span className="text-blue-600 pr-2">
+                              {componentCount}
+                            </span>{" "}
+                            {group.className && (
+                              <ComponentClassIcons
+                                componentClass={group.className}
+                                componentType={null}
+                                size="sm"
+                              />
+                            )}{" "}
+                            {group.className
+                              ? translation.functionalClassComponent
+                                .classNameOptions[group.className]
+                              : translation.functionalPointSummary
+                                .noSelectedClassName}{" "}
+                            { }
+                          </b>
+                          <br />
+                          {group.components.map((groupedTypes, idx) => {
+                            // Calculate possible points for this specific component type
+                            const componentsOfThisType =
+                              allSubComponentsInThisClass.filter((component) =>
+                                groupedTypes.type === null
+                                  ? !component.componentType
+                                  : component.componentType === groupedTypes.type,
+                              );
+                            const possiblePointsForType =
+                              calculateTotalPossiblePoints(componentsOfThisType);
+
+                            return (
+                              <div key={idx}>
+                                <span className="text-blue-500 pr-2">
+                                  {groupedTypes.count}{" "}
+                                </span>
+                                {groupedTypes.type
+                                  ? translation.functionalClassComponent
                                     .componentTypeOptions[
-                                    groupedTypes.type as ComponentType
+                                  groupedTypes.type as ComponentType
                                   ]
-                                : translation.functionalPointSummary
+                                  : translation.functionalPointSummary
                                     .noSelectedComponentType}{" "}
-                              <b>{groupedTypes.points.toFixed(2)}</b>{" "}
-                              <span className="text-gray-400">
-                                / {possiblePointsForType.toFixed(2)}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
+                                <b>{groupedTypes.points.toFixed(2)}</b>{" "}
+                                <span className="text-gray-400">
+                                  / {possiblePointsForType.toFixed(2)}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
 
-                      <div className="whitespace-nowrap">
-                        <span className="font-semibold text-right">
-                          {totalPointsForClass.toFixed(2)}
-                        </span>
-                        <span className="text-gray-400">
-                          {" "}
-                          / {possiblePointsForClass.toFixed(2)}
-                        </span>
+                        <div className="whitespace-nowrap">
+                          <span className="font-semibold text-right">
+                            {totalPointsForClass.toFixed(2)}
+                          </span>
+                          <span className="text-gray-400">
+                            {" "}
+                            / {possiblePointsForClass.toFixed(2)}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+                    );
+                  })}
+                </div>
+              )}
           </>
         ) : (
           // MLA Details Tab
@@ -483,8 +489,8 @@ export const FunctionalPointSummary = ({
               {translation.functionalPointSummary.functionalPointText} (
               {parentOnlyPossiblePoints > 0
                 ? ((parentOnlyPoints / parentOnlyPossiblePoints) * 100).toFixed(
-                    1,
-                  )
+                  1,
+                )
                 : "0.0"}
               %)
             </span>

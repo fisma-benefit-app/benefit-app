@@ -687,6 +687,7 @@ export default function ProjectPage() {
                 <FunctionalPointSummary
                   project={project}
                   saveProject={saveProject}
+                  calculationReportComments={calculationReportComments.comments}
                 />
               )}
           </div>
