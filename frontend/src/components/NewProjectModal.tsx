@@ -3,17 +3,20 @@ import { useState, FormEvent, useRef, useEffect, ChangeEvent } from "react";
 import {
   ProjectNameTakenError,
   createProject,
+  createNewProjectVersion,
   fetchAllProjects,
-  updateProject,
   fetchProject,
 } from "../api/project.ts";
 import { useNavigate } from "react-router";
 import useTranslations from "../hooks/useTranslations.ts";
 import useProjects from "../hooks/useProjects.tsx";
 import DotLoadingSpinner from "./DotLoadingSpinner.tsx";
-import { parseCsvFile, parseEuropeanNumber } from "../lib/csvImportUtils.ts";
-import { TGenericComponent, TGenericComponentNoId } from "../lib/types";
-import { createSubComponents } from "../lib/fc-service-functions.ts";
+import { parseCsvFile } from "../lib/csvImportUtils.ts";
+import {
+  buildImportedParents,
+  groupRowsByVersion,
+  saveImportedComponents,
+} from "../lib/csvProjectImport.ts";
 
 interface NewProjectFormProps {
   open: boolean;
@@ -21,9 +24,6 @@ interface NewProjectFormProps {
 }
 
 type ModalView = "selection" | "create" | "import";
-type ImportedParentPayload = TGenericComponentNoId & {
-  subComponents: TGenericComponentNoId[];
-};
 
 export default function NewProjectModal({
   open,
@@ -138,199 +138,29 @@ export default function NewProjectModal({
         );
       }
 
-      // 1. Create an empty project on the backend to get its ID
-      const idOfNewProject = await createProject(sessionToken, name);
-      const numericProjectId = Number(idOfNewProject);
+      // Create the project (version 1), then every later version as an
+      // archived copy of the previous one, so all versions of the exported
+      // project are kept.
+      const versions = groupRowsByVersion(csvData);
+      let projectId = Number(await createProject(sessionToken, name));
 
-      // 2. Fetch the newly created empty project structure so we have a valid Project object to update
-      const emptyProject = await fetchProject(sessionToken, numericProjectId);
-
-      const childTitles = new Set(
-        csvData.flatMap((row) =>
-          row["subComponents"]
-            ? row["subComponents"].split(",").map((title) => title.trim())
-            : [],
-        ),
-      );
-      const parentRows = csvData.filter((row) => {
-        const title = row["Title"]?.trim();
-        return (
-          Boolean(title) &&
-          !childTitles.has(title) &&
-          (!row["subComponentType"] || row["subComponentType"].trim() === "")
+      for (const [index, versionRows] of versions.entries()) {
+        if (index > 0) {
+          const previousVersion = await fetchProject(sessionToken, projectId);
+          projectId = Number(
+            await createNewProjectVersion(sessionToken, previousVersion),
+          );
+        }
+        await saveImportedComponents(
+          sessionToken,
+          projectId,
+          buildImportedParents(versionRows),
         );
-      });
-
-      // Khai báo kiểu tường minh, nói không với any
-      const functionalComponentsPayload: ImportedParentPayload[] = [];
-      const usedChildRowIndexes = new Set<number>();
-
-      for (const parentRow of parentRows) {
-        // Ignore empty rows or the "Total" row at the end of the file
-        if (!parentRow["Title"] || parentRow["Title"].trim() === "") {
-          continue;
-        }
-
-        // Find and map the actual sub-component rows for Multi-layered Architecture (MLA)
-        let subComponentsPayload: TGenericComponentNoId[] = [];
-
-        if (
-          parentRow["subComponents"] &&
-          parentRow["subComponents"].trim() !== ""
-        ) {
-          const subTitles = parentRow["subComponents"]
-            .split(",")
-            .map((s: string) => s.trim());
-
-          subComponentsPayload = subTitles
-            .map((subTitle: string) => {
-              const childRowIndex = csvData.findIndex(
-                (row, rowIndex) =>
-                  !usedChildRowIndexes.has(rowIndex) &&
-                  row["Title"]?.trim() === subTitle,
-              );
-
-              if (childRowIndex !== -1) {
-                usedChildRowIndexes.add(childRowIndex);
-                const childRow = csvData[childRowIndex];
-
-                return {
-                  id: null,
-                  title: childRow["Title"].trim(),
-                  description: childRow["Description/Comments"]
-                    ? childRow["Description/Comments"].trim()
-                    : null,
-                  className: childRow["Class Name"]
-                    ? childRow["Class Name"].trim()
-                    : null,
-                  componentType: childRow["Component Type"]
-                    ? childRow["Component Type"].trim()
-                    : null,
-                  dataElements: parseInt(childRow["Data Elements"]) || 0,
-                  readingReferences:
-                    parseInt(childRow["Reading References"]) || 0,
-                  writingReferences:
-                    parseInt(childRow["Writing References"]) || 0,
-                  operations: parseInt(childRow["Operations"]) || 0,
-                  degreeOfCompletion: parseEuropeanNumber(
-                    childRow["Degree Of Completion"],
-                  ),
-                  functionalMultiplier: 1,
-                  previousFCId: null,
-                  orderPosition: 0,
-                  isMLA: false,
-                  parentFCId: null,
-                  subComponentType: childRow["subComponentType"]
-                    ? childRow["subComponentType"].trim()
-                    : null,
-                  isReadonly: true,
-                  subComponents: [],
-                };
-              }
-              return null;
-            })
-            .filter(Boolean) as TGenericComponentNoId[];
-        }
-
-        // Build the parent component object mapping to the backend's expected structure
-        const parentComponent = {
-          id: null,
-          title: parentRow["Title"].trim(),
-          description: parentRow["Description/Comments"]
-            ? parentRow["Description/Comments"].trim()
-            : null,
-          className: parentRow["Class Name"]
-            ? parentRow["Class Name"].trim()
-            : null,
-          componentType: parentRow["Component Type"]
-            ? parentRow["Component Type"].trim()
-            : null,
-          dataElements: parseInt(parentRow["Data Elements"]) || 0,
-          readingReferences: parseInt(parentRow["Reading References"]) || 0,
-          writingReferences: parseInt(parentRow["Writing References"]) || 0,
-          operations: parseInt(parentRow["Operations"]) || 0,
-          degreeOfCompletion: parseEuropeanNumber(
-            parentRow["Degree Of Completion"],
-          ),
-          functionalMultiplier: 1,
-          previousFCId: null,
-          orderPosition: 0,
-          isMLA: Boolean(subComponentsPayload.length > 0),
-          parentFCId: null,
-          subComponentType: null,
-          isReadonly: false,
-          subComponents: subComponentsPayload,
-        } as TGenericComponentNoId & {
-          subComponents: TGenericComponentNoId[];
-        };
-
-        if (
-          subComponentsPayload.length === 0 &&
-          parentRow["subComponents"]?.trim()
-        ) {
-          const generatedSubComponents = createSubComponents({
-            ...parentComponent,
-            id: 0,
-            subComponents: [],
-          } as TGenericComponent).map((subComponent) => ({
-            ...subComponent,
-            id: null,
-            parentFCId: null,
-            subComponents: [],
-          }));
-
-          parentComponent.subComponents = generatedSubComponents;
-          parentComponent.isMLA = generatedSubComponents.length > 0;
-        }
-
-        functionalComponentsPayload.push(parentComponent);
       }
 
-      const parentOnlyPayload = functionalComponentsPayload.map((parent) => ({
-        ...parent,
-        subComponents: [],
-      }));
-
-      await updateProject(sessionToken, {
-        ...emptyProject,
-        functionalComponents: parentOnlyPayload,
-      });
-
-      const savedProject = await fetchProject(sessionToken, numericProjectId);
-      const payloadWithParentIds = functionalComponentsPayload.map(
-        (importedParent) => {
-          const savedParent = savedProject.functionalComponents.find(
-            (component: TGenericComponent) =>
-              component.title === importedParent.title,
-          );
-
-          if (!savedParent) return importedParent;
-
-          return {
-            ...importedParent,
-            id: savedParent.id,
-            subComponents: importedParent.subComponents.map(
-              (subComponent: TGenericComponentNoId) => ({
-                ...subComponent,
-                parentFCId: savedParent.id,
-              }),
-            ),
-          };
-        },
-      );
-
-      await updateProject(sessionToken, {
-        ...savedProject,
-        functionalComponents: payloadWithParentIds,
-      });
-
-      console.log(
-        `Successfully imported project with full MLA structure. Project ID: ${idOfNewProject}`,
-      );
-
-      // 5. Refresh project list and navigate to the new project view
+      // Refresh project list and open the latest version
       await fetchAllProjects(sessionToken).then(setProjects);
-      navigate(`project/${idOfNewProject}`);
+      navigate(`project/${projectId}`);
       handleClose();
     } catch (err) {
       await handleSubmitError(err, "Error importing CSV.");

@@ -1,4 +1,4 @@
-import { Project, TGenericComponent } from "./types";
+import { CommentResponse, Project, TGenericComponent } from "./types";
 import {
   calculateComponentPointsWithMultiplier,
   calculateTotalPoints,
@@ -67,6 +67,7 @@ const RECEIVED_CLASS_NAME = "Interface service from other applications";
 export const generateCalculationReportPDF = async (
   project: Project,
   oldProject: Project,
+  comments: CommentResponse[],
   printUtilsTranslation: Record<string, string> = {},
   classNameTranslation: Record<string, string> = {},
   componentTypeTranslation: Record<string, string> = {},
@@ -131,6 +132,7 @@ export const generateCalculationReportPDF = async (
           "Valmistumisaste on ajankohdan hetkellä olevien toiminnallisuuksien valmistumisaste, ei siis toiminnon määritysten mukaisen lopullisen valmistumisen aste.",
         changedNote: "Sinisellä värillä korostettu muuttuneet",
         rowColours: "Alikomponenttien rivivärit",
+        comments: "Laskentaraportin kommentit",
       }
     : {
         subtitle: `Function list and functional size of the ${project.projectName} system with additional information`,
@@ -151,6 +153,7 @@ export const generateCalculationReportPDF = async (
           "The degree of completion reflects the status of functionalities at the current time, not the final completion according to the specifications.",
         changedNote: "Changed values are highlighted in blue",
         rowColours: "Sub-component row colours",
+        comments: "Calculation report comments",
       };
 
   // Section title with a rule under it, same look as the overview report's section headings
@@ -737,6 +740,18 @@ export const generateCalculationReportPDF = async (
           ? [sectionHeading(texts.mlaComponents, 0, true), mlaNotes, mlaTable]
           : []),
         keepTogether({ text: texts.projectDetails, style: "h3" }, projectInfo),
+        // Calculation report comments get their own page at the end, only if there are any.
+        ...(comments.length > 0
+          ? [
+              sectionHeading(texts.comments, 0, true),
+              {
+                ol: comments.map((comment) => ({
+                  text: comment.text,
+                  margin: [0, 0, 0, 6] as [number, number, number, number],
+                })),
+              },
+            ]
+          : []),
       ],
     }),
     filename,

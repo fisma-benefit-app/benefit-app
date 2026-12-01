@@ -178,7 +178,7 @@
 <text x="496" y="481" text-anchor="end" font-size="13" fill="#61738c">varchar</text>
 <text x="52" y="509" font-size="10" font-weight="bold" fill="#a06024"></text>
 <text x="80" y="509" font-size="15" fill="#20314b">expires_at</text>
-<text x="496" y="509" text-anchor="end" font-size="13" fill="#61738c">timestamp with time zone</text>
+<text x="496" y="509" text-anchor="end" font-size="13" fill="#61738c">timestamp without time zone</text>
 <rect x="40" y="650" width="470" height="144" rx="8" fill="white" stroke="#d0d8e5"/>
 <rect x="40" y="650" width="470" height="6" rx="3" fill="#247c60"/>
 <text x="57" y="683" font-size="20" font-weight="bold" fill="#20314b">project_comments</text>

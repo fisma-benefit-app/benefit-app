@@ -1,5 +1,10 @@
 import { getProjectFamilyKey } from "../lib/projectFamily";
-import { Project, ComponentType, TGenericComponent } from "../lib/types";
+import {
+  Project,
+  ComponentType,
+  TGenericComponent,
+  CommentResponse,
+} from "../lib/types";
 import { downloadProjectComponentsCsv } from "../lib/csvExportUtils";
 import { generateCalculationReportPDF } from "../lib/calculationReportUtils";
 import {
@@ -24,6 +29,7 @@ import ComponentClassIcons from "./ComponentClassIcons.tsx";
 type FunctionalClassComponentProps = {
   project: Project;
   saveProject: (showNotif?: boolean) => Promise<void>;
+  calculationReportComments: CommentResponse[];
 };
 
 // All calculation logic moved to centralizedCalculations.ts
@@ -31,6 +37,7 @@ type FunctionalClassComponentProps = {
 export const FunctionalPointSummary = ({
   project,
   saveProject,
+  calculationReportComments,
 }: FunctionalClassComponentProps) => {
   const translation = useTranslations();
   const { sortedProjects, returnLatestOrPreviousVersion } = useProjects();
@@ -79,6 +86,7 @@ export const FunctionalPointSummary = ({
       await generateCalculationReportPDF(
         project,
         previousOrCurrent,
+        calculationReportComments,
         translation.printUtils,
         translation.functionalClassComponent.classNameOptions,
         translation.functionalClassComponent.componentTypeOptions,
@@ -95,8 +103,13 @@ export const FunctionalPointSummary = ({
 
   const handleExportCSV = async () => {
     await saveProject(false); // Save before exporting
+    // Export every version; the open one is taken from the page so unsaved
+    // edits are included.
     downloadProjectComponentsCsv(
-      project,
+      [
+        ...allProjectVersions.filter((version) => version.id !== project.id),
+        project,
+      ],
       translation.csvHeaders,
       translation.functionalClassComponent.classNameOptions,
       translation.functionalClassComponent.componentTypeOptions,

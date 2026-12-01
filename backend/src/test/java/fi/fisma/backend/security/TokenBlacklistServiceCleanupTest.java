@@ -30,7 +30,7 @@ class TokenBlacklistServiceCleanupTest {
     jdbcTemplate.execute(
         "CREATE TABLE IF NOT EXISTS revoked_tokens ("
             + "jti VARCHAR PRIMARY KEY, "
-            + "expires_at TIMESTAMP WITH TIME ZONE NOT NULL)");
+            + "expires_at TIMESTAMP WITHOUT TIME ZONE NOT NULL)");
     expiredJti = "expired-" + UUID.randomUUID();
     activeJti = "active-" + UUID.randomUUID();
   }

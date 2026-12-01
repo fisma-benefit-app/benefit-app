@@ -90,7 +90,7 @@ class AuthFlowIntegrationTest {
     jdbcTemplate.execute(
         "CREATE TABLE IF NOT EXISTS revoked_tokens ("
             + "jti VARCHAR PRIMARY KEY, "
-            + "expires_at TIMESTAMP WITH TIME ZONE NOT NULL)");
+            + "expires_at TIMESTAMP WITHOUT TIME ZONE NOT NULL)");
     jdbcTemplate.execute(
         "CREATE TABLE IF NOT EXISTS app_users ("
             + "id BIGSERIAL PRIMARY KEY, "

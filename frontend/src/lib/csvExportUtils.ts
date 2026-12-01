@@ -148,9 +148,8 @@ export const encodeSummaryRowForCSV = (
   return summaryRow;
 };
 
-export const downloadProjectComponentsCsv = async (
+const buildProjectVersionRows = (
   project: Project,
-  translations: Record<string, string>,
   classNameTranslations: Record<string, string>,
   componentTypeTranslations: Record<string, string>,
 ) => {
@@ -201,6 +200,35 @@ export const downloadProjectComponentsCsv = async (
     encodeSummaryRowForCSV(functionalPoints, totalPoints),
   );
 
-  const csvData = convertToCSV(componentsAndProjectTotals, translations, ";");
-  downloadCSV(csvData, `${project.projectName}-v${project.version}.csv`);
+  // The version goes first so the CSV import can rebuild every version.
+  return componentsAndProjectTotals.map((row) => ({
+    version: project.version,
+    ...row,
+  }));
+};
+
+/**
+ * Downloads every version of the project in one CSV, oldest version first,
+ * with a version column on each row.
+ */
+export const downloadProjectComponentsCsv = async (
+  projectVersions: Project[],
+  translations: Record<string, string>,
+  classNameTranslations: Record<string, string>,
+  componentTypeTranslations: Record<string, string>,
+) => {
+  const versions = [...projectVersions].sort((a, b) => a.version - b.version);
+  const latest = versions[versions.length - 1];
+  if (!latest) return;
+
+  const rows = versions.flatMap((project) =>
+    buildProjectVersionRows(
+      project,
+      classNameTranslations,
+      componentTypeTranslations,
+    ),
+  );
+
+  const csvData = convertToCSV(rows, translations, ";");
+  downloadCSV(csvData, `${latest.projectName}-v${latest.version}.csv`);
 };
