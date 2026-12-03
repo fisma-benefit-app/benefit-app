@@ -132,11 +132,11 @@ and writing MLA trees remain outside the current tool set.
 - Decide which measurement workflow to support next. For AI-assisted work,
   keep requirements or screenshots and unresolved inputs in a reviewable draft
   before saving. Benefit calculates from supplied values. A reviewer still
-  needs to agree on scope, classification, and input evidence. The measurement
-  reference, evaluation, and login case study are pending review in a
-  [follow-up to this branch](https://github.com/fisma-benefit-app/benefit-app/compare/chore/mcp-handoff...chore/mcp-measurement-reference).
-  The [original fork PR](https://github.com/juusokarjanlahti/benefit-app/pull/3)
-  records how those materials were developed.
+  needs to agree on scope, classification, and input evidence. The
+  [measurement reference](../documents/references/ai-measurement/README.md) includes
+  rules, exercises, and a frozen login case study. Its
+  [status and next steps](../documents/references/ai-measurement/STATUS.md) record
+  what remains for expert review.
 - If the next workflow needs MLA creation, design how to save a complete tree
   through the backend and verify a round trip in both the MCP and the browser.
   Keep partially understood or incomplete drafts out of the saved calculation.
