@@ -104,6 +104,7 @@ For local build or cache problems, see the [development guide](documents/guides/
 | Understand what FiSMA 1.1 measures and what to count | [FiSMA 1.1 Method Overview](documents/guides/using_benefit.md#fisma-11-method-overview) |
 | Perform an analysis, manage versions, or export a report | [Using Benefit](documents/guides/using_benefit.md) |
 | Run the app locally and make a first change | [Development guide](documents/guides/local_development.md) |
+| Try or maintain the Benefit MCP prototype | [MCP guide](mcp/README.md) |
 | Understand the architecture and find the relevant code | [Architecture](documents/references/architecture.md) |
 | Submit a fix or improvement | [Contributing](documents/guides/contributing.md) |
 | Make API requests or debug an integration | [API reference](documents/references/api.md) |

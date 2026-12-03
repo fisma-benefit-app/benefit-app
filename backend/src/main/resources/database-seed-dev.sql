@@ -27,6 +27,7 @@
 --                                                       plus several comments (one at the 2000-char cap)
 --   9 - [Edge case] Field length boundaries             project name / contact / notes / title /
 --                                                       description each at their exact DB/DTO max length
+--   11 - [Demo] Housing Benefit Portal                 linked page areas and three-layer architecture
 --
 -- MLA sub-component values in project 4 are not arbitrary: they mirror the exact shapes produced by
 -- createSubComponents()/updateSubComponents() in frontend/src/lib/fc-service-functions.ts (which
@@ -86,6 +87,11 @@ VALUES  -- 1: baseline smoke-test project
 
         -- 10: kitchen sink v2 - shares its family with project 4
         (10, '[Kitchen sink] Every component type + MLA', 2, NOW() - INTERVAL '15 days', NOW() - INTERVAL '2 days', NULL, 'Reference project - not a real benefit calculation.', 'Version 2 of the kitchen sink: some components changed, one removed and one added compared to version 1. See file header comment in database-seed-dev.sql.', NOW() - INTERVAL '1 days', NULL);
+
+-- Fixed family ID identifies this demo in the frontend page layout view.
+INSERT INTO projects (id, family_id, project_name, version, created_at, version_created_at, updated_at, report_notes)
+VALUES (11, '705bc8f9-187c-43eb-ab05-e70ecd497f90', '[Demo] Housing Benefit Portal', 1, NOW(), NOW(), NOW(),
+        'A resident checks their application status and uploads proof of rent. Explore Page layout for coverage and Architecture for exchanges between UI, Business, Data, and external applications.');
 
 -- Set the known lineage of the two archived seed projects.
 UPDATE projects AS version
@@ -347,6 +353,33 @@ VALUES  (400,
          LEFT('Component description is padded to exactly 10000 characters, the @Size limit raised in migration 2026_09_23 (see fa36d95). ' || REPEAT('Lorem ipsum dolor sit amet, consectetur adipiscing elit. ', 200), 10000),
          'Algorithmic or manipulation service', 'calculation routines', 2, NULL, NULL, NULL, 1, 0.5, NULL, 1, FALSE, NULL, NULL, FALSE, 9, NULL);
 
+-- Project 11: a resident checks application status and supplies proof of rent.
+INSERT INTO functional_components (
+    id, title, description, class_name, component_type, data_elements, reading_references,
+    writing_references, functional_multiplier, operations, degree_of_completion, previous_fc_id,
+    order_position, is_mla, parent_fc_id, sub_component_type, is_readonly, project_id
+)
+VALUES
+    (600, 'Portal navigation', 'Switch between applications and supporting documents.', 'Interactive end-user navigation and query service', 'function lists', 3, 0, NULL, NULL, NULL, 1, NULL, 0, FALSE, NULL, NULL, FALSE, 11),
+    (601, 'Applicant summary', 'View the applicant and household information on file.', 'Interactive end-user navigation and query service', 'data inquiries', 6, 2, NULL, NULL, NULL, 1, NULL, 1, FALSE, NULL, NULL, FALSE, 11),
+    (602, 'Application status', 'Read the current assessment stage and outstanding requests.', 'Interactive end-user navigation and query service', 'data inquiries', 4, 2, NULL, NULL, NULL, 1, NULL, 2, TRUE, NULL, NULL, FALSE, 11),
+    (603, 'Application status-UI-B', NULL, 'Interface service to other applications', 'messages to other applications', 4, 1, NULL, NULL, NULL, 1, NULL, 2, FALSE, 602, 'UI-B', TRUE, 11),
+    (604, 'Application status-UI-B', NULL, 'Interface service from other applications', 'messages from other applications', 4, 1, 1, NULL, NULL, 1, NULL, 2, FALSE, 602, 'UI-B', TRUE, 11),
+    (605, 'Application status-B-UI', NULL, 'Interface service to other applications', 'messages to other applications', 4, 2, NULL, NULL, NULL, 1, NULL, 2, FALSE, 602, 'B-UI', TRUE, 11),
+    (606, 'Application status-B-UI', NULL, 'Interface service from other applications', 'messages from other applications', 4, 1, 2, NULL, NULL, 1, NULL, 2, FALSE, 602, 'B-UI', TRUE, 11),
+    (607, 'Help and privacy links', 'Find support and read how application data is handled.', 'Interactive end-user navigation and query service', 'function lists', 2, 0, NULL, NULL, NULL, 1, NULL, 3, FALSE, NULL, NULL, FALSE, 11),
+    (608, 'Submitted documents', 'Browse the rent documents already on file.', 'Interactive end-user navigation and query service', 'browsing lists', 5, 1, NULL, NULL, NULL, 1, NULL, 4, FALSE, NULL, NULL, FALSE, 11),
+    (609, 'Upload proof of rent', 'Submit supporting evidence for an open application.', 'Interactive end-user input service', '1-functional', 4, 1, 1, 1, NULL, 0.75, NULL, 5, FALSE, NULL, NULL, FALSE, 11),
+    (610, 'Eligibility assessment', 'Apply the income and housing cost rules to the application.', 'Algorithmic or manipulation service', 'calculation routines', 6, NULL, NULL, NULL, 5, 0.8, NULL, 6, FALSE, NULL, NULL, FALSE, 11),
+    (611, 'Identity verification result', 'Receive verification status from the identity provider.', 'Interface service from other applications', 'messages from other applications', 3, 1, 1, NULL, NULL, 1, NULL, 7, FALSE, NULL, NULL, FALSE, 11),
+    (612, 'Decision notification', 'Send the decision reference to the notification service.', 'Interface service to other applications', 'messages to other applications', 3, 1, NULL, NULL, NULL, 0.6, NULL, 8, FALSE, NULL, NULL, FALSE, 11),
+    (613, 'Housing applications', 'Store applications, assessment status, and decision references.', 'Data storage service', 'entities or classes', 9, NULL, NULL, NULL, NULL, 1, NULL, 9, TRUE, NULL, NULL, FALSE, 11),
+    (614, 'Housing applications-B-D', NULL, 'Interface service to other applications', 'messages to other applications', 9, 2, NULL, NULL, NULL, 1, NULL, 9, FALSE, 613, 'B-D', TRUE, 11),
+    (615, 'Housing applications-B-D', NULL, 'Interface service from other applications', 'messages from other applications', 9, 1, 1, NULL, NULL, 1, NULL, 9, FALSE, 613, 'B-D', TRUE, 11),
+    (616, 'Housing applications-D-B', NULL, 'Interface service to other applications', 'messages to other applications', 9, 1, NULL, NULL, NULL, 1, NULL, 9, FALSE, 613, 'D-B', TRUE, 11),
+    (617, 'Housing applications-D-B', NULL, 'Interface service from other applications', 'messages from other applications', 9, NULL, 1, NULL, NULL, 1, NULL, 9, FALSE, 613, 'D-B', TRUE, 11),
+    (618, 'Supporting document records', 'Store document references and their review status.', 'Data storage service', 'entities or classes', 5, NULL, NULL, NULL, NULL, 0.8, NULL, 10, FALSE, NULL, NULL, FALSE, 11);
+
 INSERT INTO projects_app_users (id, project_id, app_user_id, role_in_project)
 VALUES  (1, 1, 1, 'OWNER'),
         (2, 2, 1, 'OWNER'),
@@ -367,7 +400,9 @@ VALUES  (1, 1, 1, 'OWNER'),
         (17, 8, 9, 'MEMBER'),
         (18, 9, 1, 'OWNER'),
         (19, 10, 1, 'OWNER'),
-        (20, 10, 6, 'MEMBER');
+        (20, 10, 6, 'MEMBER'),
+        (21, 11, 1, 'OWNER'),
+        (22, 11, 10, 'MEMBER');
 
 INSERT INTO project_comments (id, text, project_id)
 VALUES  (1, 'This is a comment for project-x', 1),

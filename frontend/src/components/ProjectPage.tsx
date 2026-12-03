@@ -35,6 +35,8 @@ import useCommitSha from "../hooks/useCommitSha";
 import useFunctionalComponents from "../hooks/useFunctionalComponents.ts";
 import useViewMode from "../hooks/useViewMode.ts";
 import ProjectViewControls from "./ProjectViewControls.tsx";
+import ProjectPageLayoutView from "./ProjectPageLayoutView.tsx";
+import ProjectArchitectureView from "./ProjectArchitectureView.tsx";
 import ProjectSaveControls from "./ProjectSaveControls.tsx";
 import ProjectReportFields from "./ProjectReportFields.tsx";
 import useColumnCount from "../hooks/useColumnCount.ts";
@@ -74,6 +76,9 @@ export default function ProjectPage() {
   const navigate = useNavigate();
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(true);
   const viewMode = useViewMode();
+  const [componentView, setComponentView] = useState<
+    "grid" | "pageLayout" | "architecture"
+  >("grid");
   const { collapseAll, descriptionRowsExpanded, isCompactMode } = viewMode;
   const [componentSearchQuery, setComponentSearchQuery] = useState<string>("");
   const [isSummaryMenuOpen, setIsSummaryMenuOpen] = useState<boolean>(false);
@@ -365,7 +370,7 @@ export default function ProjectPage() {
     visibleComponents,
     // archived versions can't be reordered, and while searching the drop
     // position in the filtered list would be ambiguous
-    enabled: canEdit && componentSearchQueryEmpty,
+    enabled: canEdit && componentSearchQueryEmpty && componentView === "grid",
     resetKey: selectedProjectId,
     onReorder: (reordered) => {
       setProject((prev) =>
@@ -601,7 +606,10 @@ export default function ProjectPage() {
               </div>
               <ViewOnlyTooltipWrapper message={viewOnlyTip}>
                 <button
-                  onClick={handleCreateFunctionalComponent}
+                  onClick={() => {
+                    setComponentView("grid");
+                    void handleCreateFunctionalComponent();
+                  }}
                   className={`w-full ${
                     canEdit && !loadingProject
                       ? "bg-fisma-blue hover:bg-fisma-dark-blue cursor-pointer"
@@ -612,7 +620,9 @@ export default function ProjectPage() {
                   {translation.newFunctionalComponent}
                 </button>
               </ViewOnlyTooltipWrapper>
-              <ProjectViewControls viewMode={viewMode} />
+              {componentView === "grid" && (
+                <ProjectViewControls viewMode={viewMode} />
+              )}
               <ProjectSaveControls
                 isLatest={isLatest}
                 isOwner={isOwner}
@@ -722,7 +732,41 @@ export default function ProjectPage() {
 
         {/* FUNCTIONAL COMPONENTS (below on mobile, left on large screens) */}
         <div className="min-w-0 flex-1 xl:pr-5 xl:order-1">
-          {project ? (
+          {project && (
+            <div
+              role="group"
+              aria-label={translations.componentViews.views}
+              className="mb-4 flex flex-wrap gap-2"
+            >
+              {(["grid", "pageLayout", "architecture"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  aria-pressed={componentView === view}
+                  onClick={() => setComponentView(view)}
+                  className="rounded border border-fisma-blue bg-white px-3 py-2 text-sm text-fisma-blue hover:bg-sky-50 aria-pressed:bg-fisma-blue aria-pressed:text-white"
+                >
+                  {translations.componentViews[view]}
+                </button>
+              ))}
+            </div>
+          )}
+          {project && componentView === "pageLayout" && (
+            <ProjectPageLayoutView
+              key={`${appUser?.username}:${project.id}`}
+              projectId={project.id}
+              familyId={project.familyId}
+              account={appUser?.username ?? ""}
+              components={sortedComponents}
+            />
+          )}
+          {project && componentView === "architecture" && (
+            <ProjectArchitectureView
+              key={project.id}
+              components={sortedComponents}
+            />
+          )}
+          {project && componentView === "grid" && (
             <>
               <div className="mb-4 flex items-stretch gap-2">
                 {sortedComponents.length > 0 && (
@@ -817,11 +861,8 @@ export default function ProjectPage() {
                 </DragOverlay>
               </DndContext>
             </>
-          ) : error ? (
-            <p>{error}</p>
-          ) : (
-            <p></p>
           )}
+          {!project && error && <p>{error}</p>}
         </div>
 
         <ConfirmModal

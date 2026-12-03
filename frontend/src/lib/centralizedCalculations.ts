@@ -38,6 +38,20 @@ export const calculateComponentPointsWithMultiplier = (
   return multiplier != null ? basePoints * multiplier : basePoints;
 };
 
+export function getComponentLayer(component: TGenericComponent) {
+  switch (component.className) {
+    case "Non-interactive end-user output service":
+    case "Interface service to other applications":
+    case "Interface service from other applications":
+    case "Algorithmic or manipulation service":
+      return "business";
+    case "Data storage service":
+      return "database";
+    default:
+      return "ui";
+  }
+}
+
 /**
  * Calculate functional points grouped by layer (UI, Business, Database)
  * Based on component subComponentType
@@ -54,20 +68,8 @@ export const calculatePointsByLayer = (
   for (const component of components) {
     const componentPoints = calculateComponentPoints(component); // Calculate main component points
 
-    // If component is one of these classes, assign points directly to business layer
-    if (
-      component.className === "Non-interactive end-user output service" ||
-      component.className === "Interface service to other applications" ||
-      component.className === "Interface service from other applications" ||
-      component.className === "Algorithmic or manipulation service"
-    ) {
-      totalPoints.business += componentPoints;
-    } else if (component.className === "Data storage service") {
-      totalPoints.database += componentPoints;
-    } else {
-      // Default assignment to UI layer for other classes
-      totalPoints.userInterface += componentPoints;
-    }
+    const layer = getComponentLayer(component);
+    totalPoints[layer === "ui" ? "userInterface" : layer] += componentPoints;
 
     // Loop through subcomponents to assign points by layer
     if (component.subComponents && component.subComponents.length > 0) {
@@ -122,20 +124,9 @@ export const calculatePossiblePointsByLayer = (
   for (const component of components) {
     const componentBasePoints = calculateBasePoints(component); // Calculate main component base points
 
-    // If component is one of these classes, assign points directly to business layer
-    if (
-      component.className === "Non-interactive end-user output service" ||
-      component.className === "Interface service to other applications" ||
-      component.className === "Interface service from other applications" ||
-      component.className === "Algorithmic or manipulation service"
-    ) {
-      totalPossiblePoints.business += componentBasePoints;
-    } else if (component.className === "Data storage service") {
-      totalPossiblePoints.database += componentBasePoints;
-    } else {
-      // Default assignment to UI layer for other classes
-      totalPossiblePoints.userInterface += componentBasePoints;
-    }
+    const layer = getComponentLayer(component);
+    totalPossiblePoints[layer === "ui" ? "userInterface" : layer] +=
+      componentBasePoints;
 
     // Loop through subcomponents to assign points by layer
     if (component.subComponents && component.subComponents.length > 0) {
