@@ -26,7 +26,7 @@
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@tailwindcss/vite": "^4.0.0",
     "date-fns": "^4.1.0",
-    "papaparse": "^5.7.0",
+    "papaparse": "^5.7.1",
     "pdfmake": "^0.3.11",
     "react": "^18.3.1",
     "react-datepicker": "^9.1.0",
